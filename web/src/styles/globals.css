@@ -147,6 +147,8 @@
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     overscroll-behavior-y: none;
+    /* Its own stacking context, so the universe's stars (z-index -10) paint over this background, under the page. */
+    isolation: isolate;
   }
   :focus-visible {
     outline: 2px solid var(--color-accent);

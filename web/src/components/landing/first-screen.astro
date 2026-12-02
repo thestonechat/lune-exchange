@@ -6,11 +6,11 @@
  * island gets the width its screen asks for (`data-wide`: the deposit's two columns).
  */
 import { App } from "@/components/app";
-import Moon from "./moon.astro";
+import Universe from "@/components/universe/universe.astro";
 import SiteNav from "./site-nav.astro";
 ---
 
-<div class="relative overflow-clip inner:overflow-visible">
+<div data-hero class="relative overflow-clip inner:overflow-visible">
   <SiteNav />
   <div
     class="container-page flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_480px] lg:items-start lg:gap-16 xl:grid-cols-[minmax(0,1fr)_504px] xl:gap-24 inner:block"
@@ -20,7 +20,7 @@ import SiteNav from "./site-nav.astro";
       id="swap"
       class="relative mx-auto flex w-full max-w-[480px] scroll-mt-6 max-sm:static flex-col pt-safe sm:mx-0 sm:max-w-[504px] sm:pt-0 sm:pb-24 lg:pt-[calc(13vh-1.75rem)] inner:mx-auto inner:pb-safe inner:max-sm:min-h-dvh inner:sm:max-w-[560px] inner:sm:pt-0 lg:inner:has-[[data-wide]]:max-w-[960px]"
     >
-      <Moon />
+      <Universe />
       <div class="stage relative">
         <App client:load />
       </div>

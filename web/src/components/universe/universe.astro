@@ -1,0 +1,153 @@
+---
+/**
+ * The universe behind the first screen: the stars, laid over the whole page, and the world (the moon, its orbits and
+ * the chain planets) in a box behind the swap card. The box first shows a still of the world, rendered from it at t = 0
+ * for each layout (`bun web/scripts/universe-stills.ts`); where the device can run it, the live world (./world.ts)
+ * draws that same frame in a canvas over it, takes its place and starts to move. Purely decorative: hidden from
+ * assistive tech and from the pointer.
+ */
+import { STAR_LAYERS } from "./stars";
+
+const stills = import.meta.glob<{ default: ImageMetadata }>("./stills/*.{avif,webp}", { eager: true });
+const still = (layout: string, density: number, format: string) => stills[`./stills/${layout}@${density}x.${format}`]?.default;
+/** The layouts the CSS below sets, each with its own still. */
+const LAYOUTS = [
+  ["phone", "(width < 40rem)"],
+  ["tablet", "(40rem <= width < 64rem)"],
+  ["desk", "(64rem <= width < 88rem)"],
+  ["wide", "(width >= 88rem)"],
+] as const;
+const fallback = still("wide", 1, "webp");
+const stars = {
+  "background-image": STAR_LAYERS.map((l) => l.image).join(", "),
+  "background-size": STAR_LAYERS.map((l) => `${l.size}px`).join(", "),
+};
+---
+
+<div data-stars data-home aria-hidden="true" class="stars" style={stars}></div>
+<div data-home aria-hidden="true" class="world">
+  <picture>
+    {
+      LAYOUTS.flatMap(([layout, media]) =>
+        ["avif", "webp"].map((format) => (
+          <source
+            media={media}
+            type={`image/${format}`}
+            srcset={`${still(layout, 1, format)?.src} 1x, ${still(layout, 1.5, format)?.src} 1.5x`}
+          />
+        )),
+      )
+    }
+    <!-- The largest paint of the first screen beside the words (not on phones, where it sits lower): fetched first. -->
+    <img src={fallback?.src} width={fallback?.width} height={fallback?.height} alt="" fetchpriority="high" />
+  </picture>
+  <canvas data-universe></canvas>
+</div>
+
+<script>
+  import { bootUniverse } from "./boot";
+  bootUniverse();
+</script>
+
+<style>
+  /* Under everything in the body (its own stacking context, see globals.css); the large viewport's height, so it
+     keeps its size while a phone's toolbars come and go. */
+  .stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -10;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    pointer-events: none;
+  }
+  /*
+   * The world's box: 4r wide, the moon's centre 2r in from its top and left. --r: the moon's radius; --x/--y: its
+   * centre from the #swap column's corner; --sun: where its light comes from (deg); --phase: 0 full, 180 new;
+   * --parallax: how fast it follows the page; --still: the radius the still was rendered at.
+   */
+  .world {
+    --r: 200px;
+    --x: calc(504px + clamp(48px, 100vw - 568px, 210px) - var(--r));
+    --y: calc(var(--r) + 28px);
+    --sun: -38;
+    --phase: 95;
+    --parallax: 0.5;
+    --still: 200;
+    position: absolute;
+    width: calc(var(--r) * 4);
+    height: calc(var(--r) * 4);
+    left: calc(var(--x) - var(--r) * 2);
+    top: calc(var(--y) - var(--r) * 2);
+    pointer-events: none;
+    user-select: none;
+  }
+  /*
+   * The still and the canvas share the box, and a long, eased fade before the words beside it (--e: where it ends, 8 px
+   * left of the column), so the moon's glow and the orbits dim out of the words' way with no edge to see.
+   */
+  .world img,
+  .world canvas {
+    --e: calc(var(--r) * 2 - var(--x) - 8px);
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    mask-image: linear-gradient(
+      to right,
+      transparent calc(var(--e) - 320px),
+      rgb(0 0 0 / 0.15) calc(var(--e) - 220px),
+      rgb(0 0 0 / 0.5) calc(var(--e) - 120px),
+      rgb(0 0 0 / 0.85) calc(var(--e) - 40px),
+      #000 var(--e)
+    );
+  }
+  :global(html[data-universe="live"]) .world img {
+    visibility: hidden;
+  }
+  /* Beside the words: the moon sits behind the box's top right corner, sized to the room right of it. */
+  @media (width >= 64rem) {
+    .world {
+      --o: clamp(0px, 50vw - 608px, 110px);
+      --w: 480px;
+      --r: min(300px, (var(--w) + var(--o) + 16px) / 2);
+      --x: calc(var(--w) + var(--o) - var(--r));
+      --y: calc(var(--r) + 8px);
+      --sun: -44;
+      --still: 300;
+    }
+  }
+  @media (width >= 80rem) {
+    .world {
+      --w: 504px;
+    }
+  }
+  /* Room to its right: the moon shows a side as well as its top, so the light comes from lower. */
+  @media (width >= 88rem) {
+    .world {
+      --sun: -22;
+    }
+  }
+  /*
+   * Phones: the form is the screen, so the moon rises at the foot of the hero, under the words, lit from above: only
+   * its top shows, sinking into the hero's clipped bottom edge (#swap is static there, so this sits on the hero).
+   */
+  @media (width < 40rem) {
+    .world {
+      --r: 260px;
+      --sun: -84;
+      --phase: 145;
+      --parallax: 1;
+      --still: 260;
+      top: auto;
+      bottom: 0;
+      left: calc(50% - var(--r) * 2);
+      height: calc(var(--r) + 60px);
+    }
+    .world img,
+    .world canvas {
+      mask-image: none;
+    }
+  }
+</style>
