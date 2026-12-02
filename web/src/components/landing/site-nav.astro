@@ -1,0 +1,35 @@
+---
+/**
+ * The top bar from `sm` up (phones keep the island's own header): lockup, in-page links, and the wallet button. `bare`:
+ * a page without the swap (404): no script, so no wallet button, and phones get the bar too.
+ */
+import { Lockup } from "@/components/ui/brand";
+import { WalletButton } from "@/components/wallet/wallet-button";
+
+const LINKS = [
+  { href: "/#costs", label: "Costs" },
+  { href: "/#speed", label: "Speed" },
+  { href: "/#custody", label: "Custody" },
+  { href: "/#refunds", label: "Refunds" },
+  { href: "/#chains", label: "Chains" },
+  { href: "/#faq", label: "Questions" },
+];
+
+interface Props {
+  bare?: boolean;
+}
+const { bare = false } = Astro.props;
+---
+
+<header class:list={["relative z-10", bare ? "pt-safe sm:pt-0" : "hidden sm:block"]}>
+  <div class="container-page">
+    <div class="flex h-20 items-center gap-6">
+      <a href="/" class="rounded-lg"><Lockup className="text-[28px]" /></a>
+      <nav aria-label="Site" class="ml-auto hidden items-center gap-1 text-[14px] text-muted lg:flex">
+        {LINKS.map(({ href, label }) => <a href={href} class="rounded-lg px-3 py-2 transition-colors hover:text-ink">{label}</a>)}
+      </nav>
+      <!-- Its own tiny island: the wallet store (zustand) is the same module as the swap island's, so both stay in step. -->
+      {!bare && <WalletButton client:load className="ml-auto lg:ml-3" />}
+    </div>
+  </div>
+</header>

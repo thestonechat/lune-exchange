@@ -1,0 +1,242 @@
+---
+/**
+ * Privacy Policy. It describes what the code in this repository does (api/src, web/src): keep the two in step when
+ * either changes. Placeholders live in components/legal/operator.ts.
+ */
+import LegalPage from "@/components/legal/LegalPage.astro";
+import { ADDRESS, CONTACT_EMAIL, DOMAIN, HOST, OPERATOR } from "@/components/legal/operator";
+import { GITHUB_URL, TERMS_URL } from "@/components/landing/links";
+---
+
+<LegalPage
+  title="Privacy Policy"
+  description="What Lune Exchange collects, why, who receives it, and what stays only in your browser. No accounts, no cookies, no analytics."
+  updated="2026-12-01"
+>
+  <!-- Draft. Not legal advice. To be reviewed by counsel before launch. -->
+  <h2 id="who">1. Who we are</h2>
+  <p>
+    Lune Exchange (the "<strong>Interface</strong>", at {DOMAIN}) is operated by {OPERATOR}, a Wyoming limited liability company ("<strong>Lune</strong>", "<strong>we</strong>", "<strong>us</strong>"). We are responsible for the personal data described here
+    (its "controller", in GDPR terms). This policy is part of our <a href={TERMS_URL}>Terms of Service</a>.
+  </p>
+  <p>
+    The Interface is open source, so you can check what it does in <a href={GITHUB_URL}>its code</a>. This policy covers the Interface as we run it; anyone running their own copy is responsible for their own.
+  </p>
+
+  <h2 id="summary">2. The short version</h2>
+  <ul>
+    <li>There are no accounts. We don't ask for your name, email address or ID, and we don't do KYC.</li>
+    <li>We use no cookies, no analytics, no advertising and no tracking scripts.</li>
+    <li>
+      Our server stores no orders and no history of your swaps. To work, it sees your IP address and the blockchain addresses you use, checks those addresses against the U.S. sanctions list, and passes the details of a swap to the third-party services that
+      carry it out.
+    </li>
+    <li>Your recent swaps, refund keys and last-used wallet are kept only in your own browser.</li>
+    <li>Blockchains are public: your transactions can be seen by anyone, forever, and that's outside our control.</li>
+    <li>We don't sell your personal data.</li>
+  </ul>
+
+  <h2 id="collect">3. What we process, and why</h2>
+  <p>"Our server" below means the Interface's API, which runs on infrastructure provided by {HOST}.</p>
+  <div class="table-wrap">
+    <table style="--c2: 'Why'; --c3: 'How long'">
+      <thead>
+        <tr><th>What</th><th>Why</th><th>How long</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Your IP address</strong>, from your connection or the header our hosting provider adds</td>
+          <td>To limit how many requests each visitor can make per minute, so no one can overload the service or the services it calls.</td>
+          <td>In our server's memory only, in per-minute counters. Old entries stay in memory until the server restarts or the table fills up, and are never written to disk. Our application isn't designed to write your IP address to its logs.</td>
+        </tr>
+        <tr>
+          <td><strong>Your approximate location</strong> (country and region), as determined by our hosting provider from your IP address and passed to us in request headers</td>
+          <td>To refuse requests from sanctioned or embargoed regions, when that block is on.</td>
+          <td>Not kept. It's read for each request and discarded.</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Blockchain addresses you use</strong>: the receive address you enter, your connected wallet's addresses, the address or account of a refund key your browser made, and the address you send a refund to
+          </td>
+          <td>To get quotes and create swaps with the Routes, build and check transactions for your wallet, check refund balances, and screen the receive, refund and wallet addresses against the sanctions list.</td>
+          <td>Not stored. Some quotes and prices are cached in memory for up to about 20 seconds, including the addresses they were made for.</td>
+        </tr>
+        <tr>
+          <td><strong>Swap details</strong>: tokens, networks, amounts, deposit addresses, transaction hashes, order references, and transactions or refund claims your browser has signed</td>
+          <td>To quote, start and follow your swap, and to pass signed transfers or refund claims to the network or Route that executes them.</td>
+          <td>Not stored. We keep no record of your swaps.</td>
+        </tr>
+        <tr>
+          <td><strong>Application logs</strong>: for each request, its method, path, response status and duration</td>
+          <td>To run and fix the service.</td>
+          <td>As long as our hosting provider keeps logs: [log retention period]. These lines contain no IP addresses, query strings, addresses or request bodies. Error logs may contain error messages from Routes or networks, which can include a blockchain address or transaction hash.</td>
+        </tr>
+        <tr>
+          <td><strong>Hosting provider logs</strong>: IP address, user agent, time, and the full requested URL, which can contain an order reference (for Relay orders, this includes your receive and refund addresses and amounts), a deposit or refund-key address, or a transaction hash</td>
+          <td>Recorded by {HOST} to deliver and secure the service.</td>
+          <td>Under {HOST}'s own retention policy: [log retention period].</td>
+        </tr>
+        <tr>
+          <td><strong>Emails you send us</strong></td>
+          <td>To answer you.</td>
+          <td>As long as needed to deal with your message, and longer only if the law requires.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    If a sanctions check matches one of your addresses, the request is refused. We don't keep a record of that result, beyond the generic log line described above.
+  </p>
+  <p>
+    <strong>What we don't collect:</strong> names, email addresses (unless you write to us), phone numbers, government IDs, passwords, payment cards, precise location, or your private keys and seed phrases. We use no cookies, and no analytics, advertising,
+    session-recording or error-reporting services.
+  </p>
+
+  <h2 id="browser">4. What stays in your browser</h2>
+  <p>The Interface keeps a few things in your browser's local storage, on your device only. They are never sent to us as such, and you can delete them at any time by clearing this site's data in your browser.</p>
+  <ul>
+    <li><strong>Recent swaps</strong> (up to 12): each swap's reference, amounts, and when you made it, so you can get back to it.</li>
+    <li>
+      <strong>Refund keys</strong>: when your browser makes a key for an order (see the Terms), its secret is kept here and in the order's link, after the "#". Browsers don't send that part of a link to servers (it does stay in your browser history, which your browser may sync), and the Interface never sends the secret anywhere.
+      It only sends the key's public address or account, so a Route can refund to it.
+    </li>
+    <li><strong>Refund progress</strong>: references to refund claims and refund transfers you've started, including the address you sent a refund to and the amount, so the order page can follow them.</li>
+    <li><strong>Your last-used wallet</strong>: the name or identifier of the wallet app you connected, so it can reconnect next time. Not your keys.</li>
+  </ul>
+  <p>
+    <strong>Order links.</strong> An order's link identifies your swap. Some carry more: a Relay order link contains the swap's details (including the receive and refund addresses and amounts), signed so it can't be altered but readable by anyone who has it, and a
+    link with "#rk=" contains the refund key. Share order links only with people you trust.
+  </p>
+  <p>The Interface reads your clipboard only when you press a paste button, and only to paste into that field.</p>
+
+  <h2 id="sharing">5. Who receives data</h2>
+  <p>We share data only as needed to run the Interface and carry out what you ask for. The services below receive it:</p>
+  <div class="table-wrap">
+    <table style="--c2: 'What they receive'; --c3: 'Why'">
+      <thead>
+        <tr><th>Who</th><th>What they receive</th><th>Why</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>{HOST}</strong> (hosting)</td>
+          <td>Every request to the site and our server: IP address, user agent, requested URL, location headers.</td>
+          <td>Serving the site and our server.</td>
+        </tr>
+        <tr>
+          <td><strong>NEAR Intents</strong> (1Click API)</td>
+          <td>Tokens, amounts, receive address, refund address or account, deposit addresses, transaction hashes, memos, and refund claims you've signed.</td>
+          <td>Quotes, swaps, status and refund claims on NEAR Intents.</td>
+        </tr>
+        <tr>
+          <td><strong>Relay</strong></td>
+          <td>Tokens, networks, amounts, your wallet address, receive address and refund address; deposit addresses and request ids for status.</td>
+          <td>Quotes, swaps and status on Relay.</td>
+        </tr>
+        <tr>
+          <td><strong>Jupiter</strong></td>
+          <td>Tokens and amounts; your wallet address when you swap.</td>
+          <td>Quotes and swaps on Solana.</td>
+        </tr>
+        <tr>
+          <td><strong>KyberSwap</strong></td>
+          <td>Tokens, networks and amounts; your wallet address and receive address when you swap.</td>
+          <td>Quotes and swaps on EVM networks.</td>
+        </tr>
+        <tr>
+          <td><strong>Mayan</strong></td>
+          <td>Tokens, networks and amounts; your wallet address and receive address when you swap; transaction hashes for status.</td>
+          <td>Quotes, swaps and status between EVM networks and Solana.</td>
+        </tr>
+        <tr>
+          <td>Our Solana RPC provider (currently <strong>Helius</strong>) and NEAR RPC provider (currently <strong>FastNEAR</strong>)</td>
+          <td>Wallet and refund-key addresses, transaction signatures, and refund transfers your browser has signed.</td>
+          <td>Reading balances and status, building deposit transactions, and broadcasting refunds.</td>
+        </tr>
+        <tr>
+          <td><strong>Public EVM network endpoints</strong> (RPC providers for Ethereum, Base, Arbitrum and other supported networks)</td>
+          <td>Wallet and refund-key addresses, transaction hashes, and refund transfers your browser has signed.</td>
+          <td>Checking approvals, balances and receipts, and broadcasting refunds.</td>
+        </tr>
+        <tr>
+          <td><strong>CoinGecko</strong>, <strong>DefiLlama</strong> and <strong>NEAR Intents' explorer</strong> (image hosts)</td>
+          <td>Your browser loads token and network logos from them directly, so they see your IP address and user agent (but no referring page).</td>
+          <td>Showing logos. Our server also fetches token names and logos from CoinGecko, and token prices from NEAR Intents, without any data about you.</td>
+        </tr>
+        <tr>
+          <td><strong>U.S. Treasury (OFAC)</strong></td>
+          <td>Nothing about you: we download its sanctions list and check addresses on our own server.</td>
+          <td>Sanctions screening.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Except for the hosting provider and the image hosts, these services receive requests from our server, not from your browser, so they don't see your IP address. They use this data under their own privacy policies, which we encourage you to read.
+  </p>
+  <p>
+    Your wallet app is also a third party, and its own privacy practices apply to what it does. When you pay from an EVM wallet, the Interface may ask it to add or switch to a network, suggesting a public RPC endpoint that your wallet may then use. If you
+    open the Interface in a wallet app's browser (for example Phantom or Solflare), the page's address, including any order reference but not the part after "#", is passed to that app.
+  </p>
+  <p>
+    We may also disclose information we hold if the law requires it, to respond to valid legal process, to protect the rights, safety and property of our users, us or others, or as part of a merger or sale of our business. Because we keep so little, there is
+    usually little to disclose.
+  </p>
+  <p>
+    <strong>We don't sell personal data</strong>, and we don't share it for cross-context behavioural advertising. We don't track you across sites, so there is nothing for "Do Not Track" or Global Privacy Control signals to switch off.
+  </p>
+
+  <h2 id="blockchains">6. Public blockchains</h2>
+  <p>
+    Swaps happen on public blockchains. Your addresses, amounts and transactions are recorded there permanently and can be seen, and sometimes linked to you, by anyone. This is how blockchains work and isn't under our control, so we can't change or delete
+    anything recorded on them.
+  </p>
+
+  <h2 id="security">7. Security</h2>
+  <p>
+    We keep the data we handle to a minimum and protect it with reasonable measures, such as encrypted connections and keeping secrets only on our server. No system is perfectly secure, though. Keep your wallet, devices and order links safe: anyone who has an
+    order link with a refund key can claim that refund.
+  </p>
+
+  <h2 id="international">8. International users</h2>
+  <p>
+    We are based in the United States, and our server and the services above may process data in the U.S. and other countries, whose laws may protect it less than yours. By using the Interface, you understand that your data is processed there. Where the law
+    requires a basis for such transfers, we rely on the safeguards our providers offer, such as standard contractual clauses.
+  </p>
+
+  <h2 id="rights">9. Your rights</h2>
+  <h3>Everyone</h3>
+  <p>
+    You can ask us what personal data we hold about you, and ask us to correct or delete it, by emailing <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Since we have no accounts and keep no swap history, we usually hold nothing we could link to you; we
+    may ask for information, such as an address or transaction, to find what you're asking about. We'll answer within the time the law sets, and won't treat you differently for asking.
+  </p>
+  <h3>European Economic Area, United Kingdom and Switzerland</h3>
+  <p>
+    We process your data to provide the Interface you ask to use (performance of a contract with you), and for our legitimate interests in keeping it secure and available, preventing abuse, and complying with the sanctions laws that apply to us. You have the right
+    to access, correct, delete, restrict or object to our processing of your data, and to receive it in a portable format, as the law provides. You can also complain to your data protection authority.
+  </p>
+  <p class="note">For counsel: whether an EU or UK representative (GDPR Art. 27) is needed, or whether the Interface should not target those users.</p>
+  <h3>California and other U.S. states</h3>
+  <p>
+    Where state privacy laws such as the California Consumer Privacy Act apply, you have the right to know what personal information we collect, use and disclose; to ask us to delete or correct it; and not to be discriminated against for using these rights. In
+    the past 12 months we have collected these categories: identifiers (IP addresses and blockchain addresses), internet activity (request logs), and approximate geolocation (country and region). We collect them from you and your device, for the purposes in
+    section 3, and disclose them to the recipients in section 5 for those purposes. We don't sell or share personal information, as those laws define it, and we don't use sensitive personal information. You can make a request yourself or through an authorised
+    agent, by email.
+  </p>
+
+  <h2 id="children">10. Children</h2>
+  <p>
+    The Interface is not for anyone under 18, and we don't knowingly collect data from children. If you believe a child has given us personal data, contact us and we'll delete it.
+  </p>
+
+  <h2 id="changes">11. Changes to this policy</h2>
+  <p>
+    We'll update this policy when what we do changes, post the new version here and change the "Last updated" date above. For material changes, we'll also give notice on the Interface.
+  </p>
+
+  <h2 id="contact">12. Contact</h2>
+  <p>
+    {OPERATOR}<br />
+    {ADDRESS}<br />
+    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+  </p>
+</LegalPage>

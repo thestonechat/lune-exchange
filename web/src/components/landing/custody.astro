@@ -1,0 +1,54 @@
+---
+/** Who holds your funds: the two ways a swap settles, each as the path the funds take, and the plain facts beside them. */
+import Section from "./section.astro";
+
+const FLOWS = [
+  {
+    title: "Send to a deposit address",
+    path: ["Any wallet or exchange", "One-time deposit address", "Your address"],
+    text: "The address exists for this swap alone, and only the swap can spend from it.",
+  },
+  {
+    title: "Sign in your own wallet",
+    path: ["Your wallet", "The swap's transaction", "Your address"],
+    text: "Your wallet shows the transaction, and nothing moves until you approve it.",
+  },
+];
+const FACTS = [
+  { term: "Account", value: "None. Your recent swaps stay in your browser." },
+  { term: "KYC", value: "None. No ID, no email." },
+];
+---
+
+<Section id="custody" title="Who holds your funds">
+  <p slot="lead">Never Lune. A swap settles in one of two ways, and neither passes through an account of ours.</p>
+  <dl slot="more" class="border-b border-line">
+    {
+      FACTS.map(({ term, value }) => (
+        <div class="grid gap-1 border-t border-line py-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
+          <dt class="text-[15px] font-medium">{term}</dt>
+          <dd class="text-[15px] text-muted text-pretty">{value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <div class="panel grid gap-2 p-2 sm:grid-cols-2 sm:p-3">
+    {
+      FLOWS.map(({ title, path, text }) => (
+        <div class="flex flex-col rounded-[20px] border border-line bg-surface/70 p-5 sm:p-6">
+          <h3 class="text-[16px] font-medium">{title}</h3>
+          <ol class="mt-6 flex flex-col gap-3 text-[14px]">
+            {path.map((step, i) => (
+              <li class="relative flex items-center gap-3">
+                {i < path.length - 1 && <span aria-hidden class="absolute top-[calc(50%+6px)] left-[3.5px] h-5 w-px bg-line" />}
+                <span aria-hidden class:list={["size-2 shrink-0 rounded-full", i === path.length - 1 ? "bg-accent" : "border border-muted"]} />
+                <span class:list={[i === path.length - 1 ? "text-ink" : "text-muted"]}>{step}</span>
+              </li>
+            ))}
+          </ol>
+          <p class="mt-auto pt-6 text-[14px] text-muted text-pretty">{text}</p>
+        </div>
+      ))
+    }
+  </div>
+</Section>

@@ -1,0 +1,27 @@
+---
+/** If a pair's swap can't complete: where the token sent comes back to, in the order Lune decides it. */
+import Section from "@/components/landing/section.astro";
+
+interface Props {
+  lead: string;
+  cases: readonly { when: string; what: string }[];
+}
+const { lead, cases } = Astro.props;
+---
+
+<Section id="refunds" title="If the swap can't complete">
+  <p slot="lead">{lead}</p>
+  <div class="panel p-6 sm:p-8">
+    <ol>
+      {
+        cases.map(({ when, what }, i) => (
+          <li class:list={["pb-5", i > 0 && "border-t border-line pt-5"]}>
+            <p class="text-[15px] font-medium">{when}</p>
+            <p class="mt-1 text-[14px] text-muted text-pretty">{what}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="border-t border-ink/25 pt-4 text-[14px] text-muted text-pretty">Keep the swap's link until it ends. It holds the key to your refund.</p>
+  </div>
+</Section>

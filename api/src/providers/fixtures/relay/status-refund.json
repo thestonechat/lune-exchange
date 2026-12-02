@@ -1,0 +1,13 @@
+{
+  "status": "refund",
+  "details": "Refunding",
+  "inTxHashes": ["42TTszkbw2zRxh8ZaoMbPeFcyXM1FEiCpM2FWYpffcz1LKmWJD8XDVuF4sS3KjHzavrGKBzRYXcbiV2pBRZGQKc7"],
+  "txHashes": ["346EpyhrbBgSmgUSWx4BWcXXJRE2F7DCTMMGz5HTBscwvGwNQEaToXTdRVJQHRMiigBMzuj1yq4oypszCgFroJG1"],
+  "updatedAt": 1796040113710,
+  "originChainId": 792703809,
+  "destinationChainId": 792703809,
+  "quoteCreatedAt": 1796039294143,
+  "failReason": "UNKNOWN",
+  "refundFailReason": "N/A",
+  "revertReason": null
+}

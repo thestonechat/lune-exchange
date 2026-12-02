@@ -1,0 +1,22 @@
+{
+  "name": "@lune-exchange/shared",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "description": "Contracts (zod schemas and types) and chain rules shared by the API and the web app. The web app imports schemas as types only, so zod never ships to the browser.",
+  "exports": {
+    "./contracts/*": "./src/contracts/*.ts",
+    "./chains": "./src/chains.ts",
+    "./fixtures": "./src/fixtures.ts",
+    "./providers": "./src/providers.ts",
+    "./swap-slugs": "./src/swap-slugs.ts"
+  },
+  "scripts": {
+    "test": "bun test src",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,60 @@
+---
+import { CHAINS } from "@lune-exchange/shared/chains";
+import { Font } from "astro:assets";
+import "@/styles/globals.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** The page's own path, for its canonical link and og:url (pages search engines should index). */
+  canonical?: string;
+  /** Keep the page out of search results (a swap page built in the browser, a not-found page). */
+  noindex?: boolean;
+}
+
+const chains = Object.keys(CHAINS).length;
+const {
+  title = `Lune Exchange: swap crypto across ${chains} chains`,
+  description = `Swap crypto across ${chains} chains from any wallet or exchange. No account, no KYC, and Lune never holds your funds. 0.05% fee, all-in cost on every quote.`,
+  canonical,
+  noindex = false,
+} = Astro.props;
+const url = canonical && Astro.site ? new URL(canonical, Astro.site).href : null;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {url && <link rel="canonical" href={url} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lune Exchange" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {url && <meta property="og:url" content={url} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="application-name" content="Lune Exchange" />
+    <meta name="theme-color" content="#0a111d" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Lune Exchange" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" href="/icon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <Font cssVariable="--font-geist" preload />
+    <Font cssVariable="--font-instrument-serif" preload />
+    <Font cssVariable="--font-geist-mono" />
+    <!-- A swap's own link (?order=, ?tx=): hide the home-only parts before the widget hydrates (see globals.css). -->
+    <script is:inline>
+      if (/[?&](order|tx)=/.test(location.search)) document.documentElement.dataset.route = "inner";
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

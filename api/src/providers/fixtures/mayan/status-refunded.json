@@ -1,0 +1,18 @@
+{
+  "clientStatus": "REFUNDED",
+  "status": "ORDER_REFUNDED",
+  "trader": "0xb368115268B55148B0e24D479a9Ae8E73A3423a6",
+  "destAddress": "0xb368115268b55148b0e24d479a9ae8e73a3423a6",
+  "sourceTxHash": "0x0122f362e8fc481c84489183824c462f09cacea441769b9aad22028e8bb93b36",
+  "fromTokenChain": "2",
+  "fromTokenAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "fromTokenSymbol": "USDT",
+  "fromAmount": "1.986189",
+  "toTokenChain": "4",
+  "toTokenAddress": "0x746724786c411d8e2473f12504919dc2cc1f9ff0",
+  "toTokenSymbol": "\u8682\u8681\u4eba\u751f",
+  "toAmount": "1.909918",
+  "refundChain": "2",
+  "refundTokenAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "refundAmount": "1.909918"
+}

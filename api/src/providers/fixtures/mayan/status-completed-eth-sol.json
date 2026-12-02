@@ -1,0 +1,18 @@
+{
+  "clientStatus": "COMPLETED",
+  "status": "ORDER_UNLOCKED",
+  "trader": "0xc345d204251acf4Bb2c5Fb65E3D8CFa686C36ce6",
+  "destAddress": "AB5kQxoc1WtqwPVdQUYdev1qfv85euKKEzVfGcoLymjF",
+  "sourceTxHash": "0x3bfcbd40d6a6ac502396c770ee19cbe6482f2ae07f7064de86ff64b7f8c87b96",
+  "fromTokenChain": "2",
+  "fromTokenAddress": "0x0000000000000000000000000000000000000000",
+  "fromTokenSymbol": "ETH",
+  "fromAmount": "0.02055576",
+  "toTokenChain": "1",
+  "toTokenAddress": "0x0000000000000000000000000000000000000000",
+  "toTokenSymbol": "SOL",
+  "toAmount": "0.47783071",
+  "refundChain": "2",
+  "refundTokenAddress": "0x0000000000000000000000000000000000000000",
+  "refundAmount": "0.47783071"
+}

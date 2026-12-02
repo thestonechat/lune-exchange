@@ -1,0 +1,42 @@
+---
+/**
+ * What a swap costs: the parts every quote adds up, as a receipt, the all-in cost its total. A swap page words the
+ * swap fee and the network fee for its pair.
+ */
+import SectionHalf from "./section-half.astro";
+
+interface Props {
+  lead?: string;
+  swapFee?: string;
+  networkFee?: string;
+}
+const {
+  lead = "Every quote adds up three parts before you swap. Only the first is Lune's.",
+  swapFee = "Charged by whoever fills the swap. Often 0.20% or more across chains, less between stablecoins.",
+  networkFee = "Gas on the chain you receive on, taken from what arrives.",
+} = Astro.props;
+
+/** What a quote's all-in cost is made of, in the order the quote lists it. */
+const PARTS = [
+  { name: "Lune fee", what: "0.05% of what you send. Lune adds no spread or markup." },
+  { name: "Swap fee and price impact", what: swapFee },
+  { name: "Network fee", what: networkFee },
+];
+---
+
+<SectionHalf id="costs" title="What a swap costs" lead={lead}>
+  <dl class="flex flex-1 flex-col">
+    {
+      PARTS.map(({ name, what }, i) => (
+        <div class:list={["flex flex-col gap-1 pb-4", i > 0 && "border-t border-line pt-4"]}>
+          <dt class="text-[15px] font-medium">{name}</dt>
+          <dd class="text-[14px] text-muted text-pretty">{what}</dd>
+        </div>
+      ))
+    }
+    <div class="mt-auto flex flex-col gap-1 border-t border-ink/25 pt-4">
+      <dt class="text-[15px] font-medium text-accent-strong">All-in cost</dt>
+      <dd class="text-[14px] text-muted text-pretty">The total, in dollars and as a percentage of what you send.</dd>
+    </div>
+  </dl>
+</SectionHalf>

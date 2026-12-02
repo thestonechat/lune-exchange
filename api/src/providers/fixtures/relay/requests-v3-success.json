@@ -1,0 +1,87 @@
+{
+  "_source": "docs.relay.link features/deposit-addresses, GET /requests/v3?depositAddress= example (trimmed); needs an API key to call live.",
+  "requests": [
+    {
+      "id": "0x1790166098388727d09f98e1cf17b1e1fc41cf4bd3286866c22ef5a41c5701b9",
+      "status": "success",
+      "user": "0xe42445f3a8f05e3311beba77c260b51527b1c141",
+      "recipient": "0xc1D5041826d883895E1787543336f7d7BC8CCe93",
+      "sender": "0xe42445f3a8f05e3311beba77c260b51527b1c141",
+      "refundTo": "0xc1d5041826d883895e1787543336f7d7bc8cce93",
+      "supersededByRequestId": null,
+      "duplicateDeposits": null,
+      "depositAddress": {
+        "address": "0xe42445f3a8f05e3311beba77c260b51527b1c141",
+        "type": "open",
+        "depositor": "0xb92fe925dc43a0ecde6c8b1a2709c170ec4fff4f",
+        "depositTxHash": "0xf93e6174d36c103f31cdbb1e4006df949b9c0d86fa9ec74aaa6958898d91993f",
+        "recoveryAddress": null
+      },
+      "createdAt": "2026-09-23T12:21:52.744Z",
+      "updatedAt": "2026-09-23T12:21:55.515Z",
+      "data": {
+        "slippageTolerance": "300",
+        "failReason": null,
+        "refundFailReason": null,
+        "timeEstimate": 1,
+        "refundCurrencyData": null,
+        "inTxs": [
+          {
+            "txHash": "0x8c283eea70d3d96e9d4443067184574c856cc9c9bab80b30b92383a6ac45270f",
+            "chainId": 8453,
+            "status": "success",
+            "timestamp": 1790166113
+          }
+        ],
+        "outTxs": [
+          {
+            "txHash": "0x6ed9468c7581e2db705304450829d60203420072108501ad12a1f1df3485bcc6",
+            "chainId": 1337,
+            "status": "success",
+            "timestamp": 1790166114
+          }
+        ],
+        "route": {
+          "actual": {
+            "origin": {
+              "inputCurrency": {
+                "currency": {
+                  "chainId": 8453,
+                  "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+                },
+                "amount": "116760581",
+                "minimumAmount": "116760581"
+              },
+              "outputCurrency": {
+                "currency": {
+                  "chainId": 8453,
+                  "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+                },
+                "amount": "116760581",
+                "minimumAmount": "116760581"
+              }
+            },
+            "destination": {
+              "inputCurrency": {
+                "currency": {
+                  "chainId": 1337,
+                  "address": "0x00000000000000000000000000000000"
+                },
+                "amount": "11629322800",
+                "minimumAmount": "11629322800"
+              },
+              "outputCurrency": {
+                "currency": {
+                  "chainId": 1337,
+                  "address": "0x00000000000000000000000000000000"
+                },
+                "amount": "11629322800",
+                "minimumAmount": "11280443100"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+---
+/**
+ * Terms of Service. Structure follows established non-custodial interface terms (e.g. Uniswap Labs' and Jupiter's);
+ * the text is our own. Placeholders live in components/legal/operator.ts. Notes marked "For counsel" are decisions
+ * to make before launch, and go with the draft line.
+ */
+import LegalPage from "@/components/legal/LegalPage.astro";
+import { ADDRESS, CONTACT_EMAIL, DOMAIN, OPERATOR } from "@/components/legal/operator";
+import { GITHUB_URL, PRIVACY_URL } from "@/components/landing/links";
+---
+
+<LegalPage
+  title="Terms of Service"
+  description="The terms for using Lune Exchange, a non-custodial interface for swapping crypto assets through third-party routes."
+  updated="2026-12-01"
+>
+  <!-- Draft. Not legal advice. To be reviewed by counsel before launch. -->
+  <h2 id="about">1. About these Terms</h2>
+  <p>
+    These Terms of Service ("<strong>Terms</strong>") are an agreement between you and {OPERATOR}, a Wyoming limited liability company ("<strong>Lune</strong>", "<strong>we</strong>", "<strong>us</strong>"). They cover your use of Lune Exchange: the website at {DOMAIN}, the
+    application programming interface behind it, and any other site or app where we offer it (together, the "<strong>Interface</strong>").
+  </p>
+  <p>
+    By using the Interface, including by requesting a quote or starting a swap, you agree to these Terms and confirm that you have read our <a href={PRIVACY_URL}>Privacy Policy</a>. If you don't agree, don't use the Interface. If you use it on behalf of a company or other
+    organisation, you agree for that organisation and confirm you have the authority to do so.
+  </p>
+  <p>
+    <strong>Please read section 20 (Disputes) carefully.</strong> It affects how disputes between you and us are resolved.
+  </p>
+
+  <h2 id="summary">2. The short version</h2>
+  <p>This summary helps you find your way around. It is not a substitute for the full Terms, which are what apply.</p>
+  <ul>
+    <li>Lune Exchange is software that helps you find and use third-party swap and bridge services. We never hold your funds or your keys, and we are not a party to your swaps.</li>
+    <li>Swaps are carried out by other people's protocols and networks. We don't control them and can't guarantee that a swap completes, or the rate you get.</li>
+    <li>Blockchain transactions can't be reversed. Check the token, network, amount and addresses before you send anything.</li>
+    <li>If a swap is refunded to a key your browser made, only the order link and your browser hold that key. We can't recover it for you.</li>
+    <li>You can't use the Interface if you are sanctioned, are in a sanctioned or embargoed region, or are using it for anything illegal.</li>
+    <li>The Interface is provided "as is", and our liability is limited.</li>
+  </ul>
+
+  <h2 id="eligibility">3. Who can use the Interface</h2>
+  <p>You may use the Interface only if all of the following are true:</p>
+  <ul>
+    <li>You are at least 18 years old, or the age of majority where you live if that is higher, and able to enter into a binding contract.</li>
+    <li>You are not a Restricted Person and you are not located, organised or ordinarily resident in a Restricted Territory (see section 9).</li>
+    <li>Using the Interface is legal for you where you are, and you will comply with all laws that apply to you.</li>
+    <li>We have not previously blocked you from using it.</li>
+  </ul>
+
+  <h2 id="interface">4. What the Interface is, and what it isn't</h2>
+  <p>
+    The Interface is software. It asks third-party services for quotes, shows you their prices and costs side by side, and helps you send a deposit or sign a transaction with your own wallet so that one of those services carries out your swap. Its source code is
+    published under an open-source licence (see section 16).
+  </p>
+  <ul>
+    <li>
+      <strong>We are not a custodian.</strong> We never take possession, custody or control of your digital assets, private keys or seed phrases. Deposits go to addresses controlled by the third-party protocol you chose, not to us, and transactions from your wallet
+      are signed by you.
+    </li>
+    <li>
+      <strong>We are not an exchange, broker or counterparty.</strong> We don't buy or sell assets to or from you, match orders, set prices, or execute or settle swaps. The third-party protocols, and the solvers, relayers and market makers that use them, do that.
+    </li>
+    <li><strong>We have no accounts.</strong> You don't sign up, and our server doesn't store your swaps (see the Privacy Policy).</li>
+    <li>
+      <strong>No advice and no fiduciary duty.</strong> Nothing on the Interface is investment, financial, legal or tax advice, or a recommendation to trade any asset. Our route ranking is an automated comparison of quotes, not advice. We owe you no fiduciary duty, and
+      you make your own decisions about your assets.
+    </li>
+  </ul>
+
+  <h2 id="routes">5. Third-party routes and their risks</h2>
+  <p>
+    The Interface currently uses these third-party services ("<strong>Routes</strong>"): NEAR Intents (through its 1Click API), Relay, Jupiter, KyberSwap and Mayan. We may add or remove Routes at any time. Each Route is run by someone else, under its own terms, fees and
+    rules, and some of them rely on further parties such as solvers, relayers, bridges, liquidity pools and blockchains.
+  </p>
+  <p>Depending on the Route, a swap works in one of two ways:</p>
+  <ul>
+    <li>
+      <strong>Deposit address.</strong> You send the exact amount shown to a one-time deposit address. That address is generated and controlled by the Route (for example NEAR Intents or Relay), not by us. The Route and its solvers or relayers then deliver the
+      output to the address you entered.
+    </li>
+    <li>
+      <strong>Wallet transaction.</strong> Your connected wallet signs a transaction that the Route built. For most Routes we check the transaction before your wallet sees it (Jupiter's are passed on as Jupiter builds them, after Jupiter simulates them), but your wallet shows you what you are signing, and you are responsible for reviewing it before you approve.
+    </li>
+  </ul>
+  <p>
+    We don't operate, control or guarantee any Route. We are not responsible for a Route's acts or omissions, including outages, errors, delays, exploits, insolvency, refusal to process a deposit, freezing of assets, or changes to its fees, limits or terms. Your
+    use of a Route may also be subject to that Route's own terms, which you should read. Links to third-party sites are for convenience only.
+  </p>
+
+  <h2 id="quotes">6. Quotes, fees and costs</h2>
+  <ul>
+    <li>
+      <strong>Quotes are estimates.</strong> Prices come from the Routes and change constantly. A quote is refreshed while you browse and fixed only when you press Swap, and even then the Route may deliver less than the quoted amount, within the protection described
+      below. Times shown are estimates.
+    </li>
+    <li>
+      <strong>The Lune fee.</strong> We may charge a fee on a swap, shown in its quote as "Lune fee" (currently 0.05% of the swap's value, taken from the token you send or the token you receive, depending on the Route; sometimes 0%). It is collected through the Route's integrator or partner fee mechanism as part of the swap: depending on the Route, it
+      is paid to our wallet within the swap transaction itself, or accrued by the Route and paid out to us later. A Route may keep part of the Lune fee under its own fee arrangements. We add no spread or markup to the price. We don't charge a Lune fee on refund claims.
+    </li>
+    <li>
+      <strong>Other costs.</strong> Routes charge their own fees, and swaps carry network (gas) fees and price impact. Before you swap, each quote shows the minimum you will receive ("You get at least") and, where price data is available, the all-in cost: the
+      difference between the dollar value of what you send and what you are quoted to receive. Dollar values are estimates from third-party price data. Your wallet shows the network fee for transactions it sends. Some Routes keep any amount above the quote
+      (positive slippage) instead of passing it on to you.
+    </li>
+    <li>
+      <strong>Price protection and slippage.</strong> Each swap is sent with a slippage limit set by the Interface. If the price moves beyond it, the Route won't deliver less than the minimum. Instead, a deposit is refunded; a swap on one network that
+      your wallet signs fails, and the network fee you paid is not returned; and a cross-network swap your wallet signs is refunded by the Route to the sending wallet, possibly as a wrapped token (for example WETH for ETH) and less its fees.
+    </li>
+    <li>
+      <strong>Deadlines.</strong> A deposit address shows how long you have to send ("Send within"). If you send late, or send a different amount than quoted, the Route may refund your deposit or swap it at a different rate, under its own rules, less
+      any fees it charges.
+    </li>
+    <li>
+      <strong>Route choice.</strong> The Interface picks a Route by comparing what each one quotes to deliver, its speed and other factors described on the site, and you can choose another. We don't guarantee that any Route is the best available on the market.
+    </li>
+  </ul>
+  <p>We don't guarantee that any swap will be executed, at any rate, within any time, or at all.</p>
+
+  <h2 id="sending">7. Sending funds</h2>
+  <p>You are responsible for every transaction you send and every address you enter. In particular:</p>
+  <ul>
+    <li>
+      <strong>Send only the token, on the network, shown.</strong> If a deposit address asks for a memo or tag, include it. Anything else sent to a deposit address, such as another token, the right token on another network, or a deposit without its memo, may be lost
+      permanently.
+    </li>
+    <li>
+      <strong>Check the receive address.</strong> Make sure it is yours, on the right network, and able to receive the token. Some addresses, such as certain exchange deposit addresses or smart contracts, may not credit or may lose tokens sent to them.
+    </li>
+    <li><strong>Transactions are final.</strong> Blockchain transactions can't be reversed, cancelled or modified, by us or (usually) by anyone else.</li>
+  </ul>
+  <p>We can't recover funds sent to the wrong address, token or network, or sent outside a Route's rules, and we are not liable for them.</p>
+
+  <h2 id="refunds">8. Refunds and your order link</h2>
+  <p>If a Route can't complete a swap, it may refund the deposit under its own rules. You don't enter a refund address up front. Instead:</p>
+  <ul>
+    <li>If a wallet is connected on the network you send from, the refund goes to that wallet.</li>
+    <li>
+      Otherwise, your browser generates a private key for that one order. The Route refunds to the account or address of that key. The key's secret is kept only in the order's link (the part after "#", which browsers don't send to servers, so also in your browser history, which your
+      browser may sync) and in your browser's storage. When a refund happens, the order page lets you send it to an address you choose, and your browser signs that transfer itself. (On a few networks, such as Hyperliquid, the refund goes to your receive address instead.)
+    </li>
+  </ul>
+  <p>
+    <strong>We never see or store your refund key, so we can't recover it.</strong> Keep the order link until your swap has completed or any refund has been claimed, and keep it private: anyone who has the link can claim the refund. If you lose the link and
+    clear your browser's storage, a refund sent to that key can't be claimed by you, us or anyone else.
+  </p>
+  <p>
+    Refund timing and amounts are decided by the Route, and network and Route fees may apply. Claiming a NEAR Intents refund is itself a new swap through NEAR Intents, with its fees and minimum amounts, and a refund too small to cover network fees may not be claimable through the Interface. A Route may also refuse, hold or refund deposits it flags under its own policies. Claiming a refund through the Interface requires the Interface to be available to you,
+    and is subject to the same eligibility rules as a swap.
+  </p>
+
+  <h2 id="compliance">9. Sanctions and restricted territories</h2>
+  <p>We are a U.S. company and comply with U.S. sanctions law. You may not use the Interface if you are a "<strong>Restricted Person</strong>", meaning anyone who is:</p>
+  <ul>
+    <li>
+      listed on, or owned or controlled by someone listed on, a U.S. sanctions list, including the Specially Designated Nationals and Blocked Persons List maintained by the U.S. Treasury's Office of Foreign Assets Control (OFAC), or a comparable list of the United
+      Nations, European Union or United Kingdom; or
+    </li>
+    <li>located, organised or ordinarily resident in a Restricted Territory, or acting for anyone who is.</li>
+  </ul>
+  <p>
+    "<strong>Restricted Territory</strong>" means any country or region subject to comprehensive U.S. sanctions or embargo, currently including Cuba, Iran, North Korea, and the Crimea, Donetsk and Luhansk regions of Ukraine, and any other place where using the
+    Interface would be illegal.
+  </p>
+  <p class="note">
+    For counsel: confirm the list. Syria's status after the 2025 changes to the U.S. Syria sanctions program; whether to add Russia and Belarus (not comprehensively embargoed, but heavily sanctioned); and whether to restrict the EU and UK, or other places, for
+    licensing or marketing reasons.
+  </p>
+  <p>
+    We check the receive, refund and connected-wallet addresses you give us against the digital currency addresses on OFAC's sanctions list and refuse those that match (we don't see or screen the address you send a deposit from, unless it is your connected wallet), and we may block access from Restricted Territories based on your location. These measures are imperfect and don't shift your responsibility to us. You must not
+    use a VPN, proxy or any other method to get around them. We may refuse, block or stop any request at any time to comply with the law.
+  </p>
+
+  <h2 id="conduct">10. What you must not do</h2>
+  <p>You agree not to use the Interface, or help anyone else use it, to:</p>
+  <ul>
+    <li>break any law, including sanctions, anti-money-laundering, counter-terrorist-financing, tax, securities and commodities laws;</li>
+    <li>send, receive or hide the proceeds of crime, fraud, theft, hacks, ransomware, scams, or any other illicit activity;</li>
+    <li>evade sanctions, or deal with or for a Restricted Person;</li>
+    <li>engage in market manipulation, wash trading or other deceptive trading;</li>
+    <li>infringe anyone's intellectual property or other rights;</li>
+    <li>
+      attack, disrupt or overload the Interface, its infrastructure or the Routes: for example by probing for or exploiting vulnerabilities outside our security policy (<a href={GITHUB_URL}>SECURITY.md in our repository</a>), introducing malware, scraping or sending automated requests at a
+      rate that degrades the service, or circumventing rate limits, screening or geo-blocking;
+    </li>
+    <li>impersonate us or anyone else, or misrepresent your connection with us.</li>
+  </ul>
+
+  <h2 id="representations">11. What you confirm to us</h2>
+  <p>Each time you use the Interface, you confirm that:</p>
+  <ul>
+    <li>you meet the requirements in section 3;</li>
+    <li>the assets you swap are lawfully yours, or you are authorised to swap them, and they don't come from any illicit activity;</li>
+    <li>you control the wallets and addresses you use, including the receive address, or are authorised by whoever does;</li>
+    <li>you understand how blockchains, digital assets and the Routes work, and the risks in section 12; and</li>
+    <li>you are solely responsible for your decision to swap, and for the security of your devices, wallets and keys.</li>
+  </ul>
+
+  <h2 id="risks">12. Risks you accept</h2>
+  <p>Using digital assets and decentralised protocols carries significant risk, including the risk of losing everything you send. These risks include:</p>
+  <ul>
+    <li>sharp price swings, illiquid markets, and stablecoins losing their peg;</li>
+    <li>bugs, exploits or failures in smart contracts, bridges, solvers, relayers, wallets or blockchains, which may cause loss or delay of funds;</li>
+    <li>network congestion, chain halts, reorganisations, forks and changes to blockchain rules;</li>
+    <li>front-running, MEV and other activity by third parties on public networks;</li>
+    <li>a Route freezing, holding or refunding funds, or ceasing to operate;</li>
+    <li>the loss or theft of private keys, seed phrases, devices or order links; and</li>
+    <li>changes in law or regulation that affect digital assets, the Routes or the Interface, including where you live.</li>
+  </ul>
+  <p>We don't control these risks, and you accept them when you use the Interface.</p>
+
+  <h2 id="taxes">13. Taxes</h2>
+  <p>
+    You are solely responsible for working out, reporting and paying any taxes that apply to your swaps. We don't provide tax documents or advice, and we don't keep a record of your swaps that you could rely on. Keep your own records.
+  </p>
+
+  <h2 id="wallets">14. Your wallet and keys</h2>
+  <p>
+    You use your own wallet software, which is provided by third parties under their own terms. We never ask for your seed phrase or private key, and nobody acting for us will. You are responsible for keeping your wallet, keys, devices and order links secure.
+  </p>
+
+  <h2 id="availability">15. Changes to the Interface</h2>
+  <p>
+    We may change, suspend or discontinue all or part of the Interface, including Routes, supported networks, tokens, fees and features, at any time and without notice. We may restrict access for any user or location. The Interface may be unavailable from time to
+    time for maintenance, outages or reasons outside our control, and we offer no service level. If the Interface is unavailable, the Routes' own sites may still let you check or recover a swap.
+  </p>
+
+  <h2 id="ip">16. Open source and intellectual property</h2>
+  <ul>
+    <li>
+      <strong>Code.</strong> The Interface's source code is licensed under the GNU Affero General Public License, version 3 only (see the LICENSE file in <a href={GITHUB_URL}>our repository</a>). Your rights to use, copy, modify and share that code
+      come from that licence, and nothing in these Terms limits them.
+    </li>
+    <li>
+      <strong>Our name and logo.</strong> "Lune", "Lune Exchange" and the Lune logo are ours and are not licensed under the open-source licence. Don't use them in a way that suggests that another service is ours or is endorsed by us.
+    </li>
+    <li><strong>Other marks.</strong> Names and logos of wallets, networks, tokens and Routes belong to their owners and are used only to identify them. Their use doesn't mean those owners endorse us.</li>
+    <li>
+      <strong>Feedback.</strong> If you send us suggestions or contributions, you agree that we may use them without paying you or owing you anything. Code contributions to the repository are governed by its licence and contribution guidelines.
+    </li>
+  </ul>
+  <p>
+    These Terms govern your use of the Interface as we operate it. Anyone who runs their own copy of the code operates it under their own responsibility and their own terms, and is not us.
+  </p>
+
+  <h2 id="disclaimers">17. Disclaimers</h2>
+  <p class="caps">
+    THE INTERFACE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTIES OF ANY KIND. TO THE FULLEST EXTENT ALLOWED BY LAW, WE DISCLAIM ALL WARRANTIES, EXPRESS, IMPLIED OR STATUTORY, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE,
+    TITLE AND NON-INFRINGEMENT, AND ANY WARRANTY ARISING FROM COURSE OF DEALING OR USAGE OF TRADE.
+  </p>
+  <p class="caps">
+    WITHOUT LIMITING THE ABOVE, WE DON'T WARRANT THAT THE INTERFACE, ANY ROUTE OR ANY QUOTE WILL BE ACCURATE, COMPLETE, AVAILABLE, UNINTERRUPTED, SECURE OR FREE OF ERRORS OR HARMFUL COMPONENTS, THAT ANY SWAP WILL COMPLETE, OR THAT ANY DEFECT WILL BE CORRECTED.
+    WE ARE NOT RESPONSIBLE FOR THIRD-PARTY SERVICES, PROTOCOLS, NETWORKS OR WALLETS, OR FOR PRICE DATA PROVIDED BY OTHERS.
+  </p>
+  <p>Some places don't allow the exclusion of certain warranties, so some of the above may not apply to you.</p>
+
+  <h2 id="liability">18. Limitation of liability</h2>
+  <p class="caps">
+    TO THE FULLEST EXTENT ALLOWED BY LAW, NEITHER WE NOR OUR MEMBERS, MANAGERS, EMPLOYEES, CONTRACTORS OR AGENTS WILL BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, DATA, GOODWILL,
+    OR DIGITAL ASSETS, ARISING OUT OF OR RELATING TO THE INTERFACE, THE ROUTES OR THESE TERMS, HOWEVER CAUSED AND UNDER ANY THEORY OF LIABILITY, EVEN IF WE HAVE BEEN ADVISED OF THEIR POSSIBILITY.
+  </p>
+  <p class="caps">
+    OUR TOTAL LIABILITY FOR ALL CLAIMS ARISING OUT OF OR RELATING TO THE INTERFACE OR THESE TERMS IS LIMITED TO THE GREATER OF (A) THE LUNE FEES WE RECEIVED FROM YOUR SWAPS IN THE 12 MONTHS BEFORE THE EVENT GIVING RISE TO THE CLAIM AND (B) ONE HUNDRED U.S.
+    DOLLARS (US$100).
+  </p>
+  <p>These limits apply even if a remedy fails of its essential purpose. They don't limit liability that can't be limited by law, such as for our fraud or wilful misconduct.</p>
+
+  <h2 id="indemnity">19. Indemnity</h2>
+  <p>
+    To the extent allowed by law, you will defend, indemnify and hold harmless us and our members, managers, employees, contractors and agents from any claims, losses, liabilities, damages, fines, costs and expenses (including reasonable legal fees) arising out of
+    or relating to your use of the Interface, your breach of these Terms or of any law, or your violation of anyone else's rights.
+  </p>
+
+  <h2 id="disputes">20. Governing law and disputes</h2>
+  <p>
+    These Terms, and any dispute arising out of or relating to them or to the Interface, are governed by the laws of the State of Wyoming and applicable U.S. federal law, without regard to conflict-of-laws rules.
+  </p>
+  <p>
+    <strong>Talk to us first.</strong> Before starting any formal proceeding, you agree to contact us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with a description of the dispute and give us 60 days to try to resolve it informally. We'll do the same
+    for you.
+  </p>
+  <p class="note">
+    For counsel: choose one of the two options below. Option A (binding individual arbitration with a class-action waiver and a 30-day opt-out) is common in U.S. crypto interface terms; Option B (courts) is simpler. Consider consumer-law limits on arbitration and
+    venue for users outside the U.S., and mass-arbitration provisions.
+  </p>
+  <p>
+    <strong>[Option A: Arbitration.]</strong> Any dispute that isn't resolved informally will be settled by binding arbitration administered by [the American Arbitration Association under its Consumer Arbitration Rules], before a single arbitrator, seated in
+    [city], Wyoming, or held remotely. Either party may instead bring an individual claim in small-claims court, or seek an injunction in court for infringement of intellectual property. <strong>You and we each waive the right to a jury trial and to take part in a class, collective or representative action.</strong> Claims may be brought only individually, and the arbitrator may not consolidate claims or award class-wide relief. If this class-action waiver is found unenforceable for a claim, that claim will proceed in court, not in arbitration. You may opt out of this
+    arbitration agreement by emailing us within 30 days after you first accept these Terms.
+  </p>
+  <p>
+    <strong>[Option B: Courts.]</strong> Any dispute that isn't resolved informally will be brought exclusively in the state or federal courts located in [county], Wyoming, and you and we consent to their jurisdiction and venue.
+  </p>
+  <p>Any claim must be brought within one year after it arises, or it is permanently barred, to the extent the law allows.</p>
+
+  <h2 id="changes">21. Changes to these Terms</h2>
+  <p>
+    We may update these Terms from time to time. We'll post the new version on this page and change the "Last updated" date above, and for material changes we'll also give notice on the Interface. Changes apply from when they are posted, except that changes to
+    section 20 won't apply to disputes that arose before them. If you keep using the Interface after a change, you accept the updated Terms.
+  </p>
+
+  <h2 id="general">22. General</h2>
+  <ul>
+    <li><strong>Entire agreement.</strong> These Terms and the Privacy Policy are the whole agreement between you and us about the Interface.</li>
+    <li><strong>Severability.</strong> If any part of these Terms is found unenforceable, the rest stays in effect, and that part is enforced as far as allowed.</li>
+    <li><strong>No waiver.</strong> If we don't enforce a provision, we haven't waived our right to do so later.</li>
+    <li><strong>Assignment.</strong> You may not transfer these Terms. We may transfer them, for example as part of a merger or sale of our business.</li>
+    <li>
+      <strong>Events beyond our control.</strong> We are not liable for failures or delays caused by events beyond our reasonable control, including failures of blockchains, Routes, hosting or the internet, attacks, and changes in law.
+    </li>
+    <li><strong>Survival.</strong> Sections that by their nature should survive the end of your use of the Interface do so, including sections 7, 8 and 12 to 22.</li>
+    <li><strong>Language.</strong> These Terms are written in English, and the English version controls over any translation.</li>
+  </ul>
+
+  <h2 id="contact">23. Contact</h2>
+  <p>
+    {OPERATOR}<br />
+    {ADDRESS}<br />
+    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+  </p>
+</LegalPage>

@@ -1,0 +1,334 @@
+@import "tailwindcss";
+
+/*
+ * Lune design tokens (from the Lune wallet, night theme). Colors are vars, not literals, so `/opacity` utilities stay
+ * `color-mix(var())` and the palette has one source.
+ */
+:root {
+  --lune-bg: #0a111d;
+  --lune-bg-dusk: #1d2e4a;
+  --lune-surface: #111b2c;
+  --lune-surface-2: #172438;
+  --lune-ink: #e5ecf6;
+  --lune-muted: #8fa0b8;
+  --lune-line: #1f2d44;
+  --lune-accent: #8aaee0;
+  --lune-accent-strong: #a3c2ea;
+  --lune-accent-deep: #5f82b8;
+  --lune-accent-soft: #18283f;
+  --lune-ok: #6cc79e;
+  --lune-warn: #e7c07a;
+  --lune-danger: #e58b8b;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--lune-bg);
+  --color-bg-dusk: var(--lune-bg-dusk);
+  --color-surface: var(--lune-surface);
+  --color-surface-2: var(--lune-surface-2);
+  --color-ink: var(--lune-ink);
+  --color-muted: var(--lune-muted);
+  --color-line: var(--lune-line);
+  --color-accent: var(--lune-accent);
+  --color-accent-strong: var(--lune-accent-strong);
+  --color-accent-deep: var(--lune-accent-deep);
+  --color-accent-soft: var(--lune-accent-soft);
+  --color-ok: var(--lune-ok);
+  --color-warn: var(--lune-warn);
+  --color-danger: var(--lune-danger);
+
+  --font-display: var(--font-instrument-serif), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-geist), -apple-system, "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --radius-card: 14px;
+}
+
+/* Micro-animations: transform/opacity (and stroke-dashoffset) only. Use through `motion-safe:` or rely on the global
+   reduced-motion rule below. */
+@theme {
+  --animate-rise: rise 0.36s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  --animate-pop: pop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-reveal: reveal 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-drop: drop 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-shake: shake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  --animate-sweep: sweep 1.4s ease-in-out infinite;
+  --animate-land: land 0.6s cubic-bezier(0.34, 1.45, 0.64, 1) both;
+  --animate-halo: halo 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-orbit-in: orbit-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  --animate-toast: toast 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.6); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes reveal {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes drop {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shake {
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+  }
+  @keyframes sweep {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+  }
+  /* Success hero: what arrived springs out from behind what left. */
+  @keyframes land {
+    from { opacity: 0; transform: translate(-34%, -30%) scale(0.5); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes halo {
+    0% { opacity: 0.4; transform: scale(1); }
+    70%, 100% { opacity: 0; transform: scale(2.8); }
+  }
+  /* The logo's orbit swinging into place. */
+  @keyframes orbit-in {
+    from { opacity: 0; rotate: -140deg; scale: 0.7; }
+  }
+  @keyframes toast {
+    0% { opacity: 0; transform: translateY(12px) scale(0.96); }
+    12%, 82% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  }
+}
+
+/* On a swap's own page (`<html data-route="inner">`). Outranks the plain and breakpoint utilities it overrides. */
+@custom-variant inner (html[data-route="inner"] &);
+
+@utility pt-safe {
+  padding-top: max(env(safe-area-inset-top), 12px);
+}
+@utility pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 16px);
+}
+@utility px-gutter {
+  padding-left: max(env(safe-area-inset-left), 16px);
+  padding-right: max(env(safe-area-inset-right), 16px);
+}
+/* The page's content width, shared by the nav, the hero and the landing sections. */
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1200px;
+  padding-left: max(env(safe-area-inset-left), 16px);
+  padding-right: max(env(safe-area-inset-right), 16px);
+  @media (width >= 40rem) {
+    padding-left: max(env(safe-area-inset-left), 32px);
+    padding-right: max(env(safe-area-inset-right), 32px);
+  }
+}
+
+@layer base {
+  /* An ordinary scrolling document: no fixed body, so iOS lays out the full viewport (see WebKit 301994). */
+  html {
+    background-color: var(--color-bg);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    min-height: 100dvh;
+    background:
+      radial-gradient(120% 55% at 50% -12%, color-mix(in oklab, var(--color-bg-dusk) 85%, transparent), transparent 70%),
+      var(--color-bg);
+    background-repeat: no-repeat;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-accent-soft);
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* A swap's own page (?order=, ?tx=): the home-only parts (`data-home`: lockup, form, footer) are hidden. Set by an
+   inline script before the first paint, then kept in step by the island. */
+html[data-route="inner"] [data-home] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The landing's one scroll moment: the chain names go from grey to ink as they come into view (CSS only, no script). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .chain-list > li {
+      animation: ink-in linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
+}
+@keyframes ink-in {
+  from {
+    color: var(--color-muted);
+    opacity: 0.45;
+  }
+}
+
+/* "Start a swap" and the nav glide to their section instead of jumping (home only, and only when motion is welcome). */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-route="home"] {
+    scroll-behavior: smooth;
+  }
+}
+
+/* The landing's box: every proof sits in one, framed and lit from above. */
+@utility panel {
+  border: 1px solid var(--color-line);
+  border-radius: 28px;
+  background:
+    radial-gradient(80% 60% at 50% 0%, color-mix(in oklab, var(--color-bg-dusk) 50%, transparent), transparent 75%),
+    var(--color-bg);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-ink) 6%, transparent);
+}
+
+/* The same box around the swap card, from `sm` (phones: the card is the page). A swap's own page keeps the island
+   plain. Arriving by `#swap` (Start a swap) traces its edge once. */
+@media (width >= 40rem) {
+  html:not([data-route="inner"]) .stage {
+    padding: 12px;
+    border: 1px solid var(--color-line);
+    border-radius: 32px;
+    background: color-mix(in oklab, var(--color-surface) 55%, var(--color-bg));
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--color-ink) 7%, transparent),
+      0 60px 120px -60px rgb(0 0 0 / 0.75);
+  }
+  html:not([data-route="inner"]) .stage::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 1px solid var(--color-accent);
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+  }
+  #swap:target .stage::after {
+    animation: trace 1.6s ease-out 0.4s;
+  }
+}
+@keyframes trace {
+  30% {
+    opacity: 0.7;
+  }
+}
+
+/* The close's "Click to swap": Lune's orbit is the link. Lit (`--lit` 0 → 1) on hover, keyboard focus and tap, the rings
+   brighten and glow and the little moon becomes light travelling the ring; with reduced motion the light holds still
+   behind the moon. Keyboard focus also draws the outer orbit solid: its focus ring. */
+@property --lit {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.orbit-link {
+  --lit: 0;
+  transition: --lit 0.5s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+  .orbit-link:hover {
+    --lit: 1;
+  }
+}
+.orbit-link:focus-visible,
+.orbit-link:active {
+  --lit: 1;
+  outline: none;
+}
+.orbit-link:active {
+  transition-duration: 0.1s;
+}
+.orbit-link .orbit-ring {
+  stroke-opacity: calc(0.38 + 0.32 * var(--lit));
+}
+.orbit-link .orbit-dots {
+  stroke-opacity: calc(0.24 + 0.36 * var(--lit));
+}
+.orbit-link .orbit-glow,
+.orbit-link .orbit-light {
+  opacity: var(--lit);
+}
+.orbit-link .orbit-moon {
+  opacity: calc(1 - var(--lit));
+}
+.orbit-link .orbit-focus {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.orbit-link:focus-visible .orbit-focus {
+  opacity: 0.9;
+}
+.orbit-link .orbit-label {
+  color: color-mix(in oklab, var(--color-ink) calc(78% + 22% * var(--lit)), var(--color-muted));
+  text-shadow: 0 0 28px color-mix(in oklab, var(--color-accent) calc(70% * var(--lit)), transparent);
+}
+/* The light: a short tail and a bright head ending where the moon sits, once round the ring every 3.2 s while lit. */
+.orbit-light .tail {
+  stroke-dasharray: 18 82;
+  stroke-dashoffset: 18;
+  --orbit: orbit-tail;
+}
+.orbit-light .head {
+  stroke-dasharray: 0.4 99.6;
+  stroke-dashoffset: 0.4;
+  --orbit: orbit-head;
+}
+.orbit-link:is(:focus-visible, :active) .orbit-light > * {
+  animation: var(--orbit) 3.2s linear infinite;
+}
+@media (hover: hover) {
+  .orbit-link:hover .orbit-light > * {
+    animation: var(--orbit) 3.2s linear infinite;
+  }
+}
+@keyframes orbit-tail {
+  to {
+    stroke-dashoffset: -82;
+  }
+}
+@keyframes orbit-head {
+  to {
+    stroke-dashoffset: -99.6;
+  }
+}
+
+/* A swap page built in the browser (`/swap/{pair}` with no page of its own): its pair's words, or, when Lune lists no
+   such pair, the not-found words (`<html data-pair="missing">`, set before the first paint for a malformed link and by
+   the island when the token list has no match). */
+html[data-pair="missing"] [data-pair-found],
+html:not([data-pair="missing"]) [data-pair-missing] {
+  display: none;
+}

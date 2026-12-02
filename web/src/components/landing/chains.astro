@@ -1,0 +1,16 @@
+---
+/** Every chain by name, set as one line of type (no logo wall), then the wallets that connect. */
+import { CHAINS } from "@lune-exchange/shared/chains";
+import Section from "./section.astro";
+import WorksWith from "./works-with.astro";
+
+const chains = Object.values(CHAINS).sort((a, b) => a.order - b.order);
+---
+
+<Section id="chains" title={`Swaps between ${chains.length} chains`} wide>
+  <p slot="lead">Swap any supported token for any other, on one chain or across two.</p>
+  <ul aria-label="Supported chains" class="chain-list font-display text-[26px] leading-[1.3] tracking-[-0.01em] text-balance sm:text-[34px] lg:text-[40px]">
+    {chains.map((chain) => <li class="inline-block after:px-[0.3em] after:text-muted/45 after:content-['/'] last:after:content-none">{chain.name}</li>)}
+  </ul>
+  <WorksWith />
+</Section>

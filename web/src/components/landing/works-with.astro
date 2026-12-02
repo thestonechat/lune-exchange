@@ -1,0 +1,31 @@
+---
+/** A quiet row of the wallets Lune connects to: static logos (public/wallets), no script. Below the fold: lazy. */
+import { EVM_WALLETS, SOLANA_WALLETS } from "@/components/wallet/wallet-catalog";
+
+const WALLETS = [...SOLANA_WALLETS, ...EVM_WALLETS];
+---
+
+<div class="mt-12 flex flex-col gap-4 text-[14px] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-3">
+  <span class="text-muted">Works with</span>
+  <!-- Phones: two tidy columns; wider, one row. -->
+  <ul class="grid grid-cols-2 gap-x-10 gap-y-3 sm:contents">
+    {
+      WALLETS.map((wallet) => (
+        <li class="inline-flex items-center gap-2 text-ink">
+          <span class:list={["inline-flex size-7 items-center justify-center overflow-hidden rounded-lg", wallet.bare && "bg-surface-2"]}>
+            <img
+              src={wallet.icon}
+              alt=""
+              width="28"
+              height="28"
+              loading="lazy"
+              decoding="async"
+              class:list={[wallet.bare ? "size-[66%] object-contain" : "size-full object-cover"]}
+            />
+          </span>
+          {wallet.name}
+        </li>
+      ))
+    }
+  </ul>
+</div>

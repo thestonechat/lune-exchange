@@ -1,0 +1,50 @@
+---
+/**
+ * The first screen's words: the category with its one hard number, how it works in a sentence, and four facts on
+ * hairlines: two by two on phones and beside the form (from `lg`), one row on tablets. Beside the swap form from `lg`,
+ * above it on tablets, and under it on phones (the form comes first there). A swap page brings its own h1 (`title`
+ * slot, `long` for a two-chain name), sub (`sub` slot) and facts.
+ */
+import { CHAINS } from "@lune-exchange/shared/chains";
+
+interface Props {
+  facts?: readonly { figure: string; text: string }[];
+  /** The h1 names chains ("Swap USDC on Solana"): a size down so each line keeps to about two lines. */
+  long?: boolean;
+}
+
+const chains = Object.keys(CHAINS).length;
+const HOME_FACTS = [
+  { figure: "0.05%", text: "Lune fee, with the all-in cost on every quote" },
+  { figure: `${chains}`, text: "chains. No account, no KYC, no refund address." },
+  { figure: "< 1 min", text: "for most cross-chain swaps. Bitcoin takes longer." },
+  { figure: "0", text: "funds or keys held by Lune. Fully non-custodial." },
+];
+const { facts = HOME_FACTS, long = false } = Astro.props;
+/** A cell's left hairline: none on the first of a row (two per row, four on tablets). */
+const divider = (i: number) => (i % 2 ? "border-l pl-5" : i ? "sm:max-lg:border-l sm:max-lg:pl-5" : "");
+---
+
+<div data-home class="relative z-10 flex flex-col pt-12 pb-24 max-sm:order-last sm:pt-10 sm:pb-7 lg:min-h-[calc(100svh-5rem)] lg:pt-[13vh] lg:pb-9">
+  <h1
+    class:list={[
+      "font-display leading-[0.98] tracking-[-0.025em] sm:leading-[0.96] sm:motion-safe:animate-rise",
+      long ? "text-[40px] text-balance sm:text-[clamp(48px,4.6vw,64px)]" : "text-[46px] sm:text-[clamp(60px,6.4vw,84px)]",
+    ]}
+  >
+    <slot name="title">Swap crypto<br /><span class="italic">across {chains} chains.</span></slot>
+  </h1>
+  <p class="mt-5 max-w-[31rem] text-[17px] leading-relaxed text-muted text-pretty sm:mt-7 sm:text-[18px] sm:motion-safe:animate-rise sm:motion-safe:[animation-delay:80ms] lg:text-[19px]">
+    <slot name="sub">Send from any wallet or exchange to a one-time address, or connect a wallet and sign. Lune picks the best price it finds.</slot>
+  </p>
+  <ul class="mt-10 grid grid-cols-2 sm:mt-12 sm:grid-cols-4 sm:motion-safe:animate-rise sm:motion-safe:[animation-delay:160ms] lg:mt-auto lg:grid-cols-2">
+    {
+      facts.map(({ figure, text }, i) => (
+        <li class:list={["border-t border-line py-5 pr-4", divider(i)]}>
+          <p class="font-display text-[30px] leading-none tracking-[-0.01em] whitespace-nowrap tabular-nums sm:text-[34px] lg:text-[40px]">{figure}</p>
+          <p class="mt-2.5 text-[14px] leading-snug text-muted text-pretty lg:text-[13px] xl:text-[14px]">{text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</div>

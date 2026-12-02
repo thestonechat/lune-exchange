@@ -1,0 +1,40 @@
+---
+/**
+ * Swap pages to go to, as a typeset list on hairlines: the landing's popular swaps, a swap page's related ones, the way
+ * on from a pair that doesn't exist. The slot is the lead. Plain links, no script.
+ */
+import { ArrowRight } from "lucide-react";
+import type { PairLink } from "@/components/pair/copy";
+import Section from "./section.astro";
+
+interface Props {
+  id: string;
+  title: string;
+  links: readonly PairLink[];
+}
+const { id, title, links } = Astro.props;
+---
+
+<Section id={id} title={title} wide>
+  {Astro.slots.has("default") && <p slot="lead"><slot /></p>}
+  <ul class="grid border-b border-line sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-3">
+    {
+      links.map(({ href, from, to }) => (
+        <li class="border-t border-line">
+          <a
+            href={href}
+            class="group flex items-center justify-between gap-4 rounded-lg py-4 font-display text-[22px] leading-tight tracking-[-0.01em] sm:py-5 sm:text-[24px]"
+          >
+            <span class="text-pretty">
+              {from} <span class="text-muted italic">to</span> {to}
+            </span>
+            <ArrowRight
+              aria-hidden
+              className="size-4 shrink-0 text-muted transition-[color,translate] group-hover:translate-x-0.5 group-hover:text-ink motion-reduce:transition-none"
+            />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

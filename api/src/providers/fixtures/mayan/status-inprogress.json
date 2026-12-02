@@ -1,0 +1,18 @@
+{
+  "clientStatus": "INPROGRESS",
+  "status": "ORDER_CREATED",
+  "trader": "0xfE533261b20314a61E329D8D43B9eB7F4CcBc6cd",
+  "destAddress": "9jRgAKzxmKN5zBnFnibkD2hhH8Lk7xzcenmkMb8etngT",
+  "sourceTxHash": "0xe87ddc687ca79e2b1135a9dda651b37cc7cbb0e2bb8a05d0a7251c9c8bfbf3aa",
+  "fromTokenChain": "2",
+  "fromTokenAddress": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "fromTokenSymbol": "DAI",
+  "fromAmount": "1997.438719719758747791",
+  "toTokenChain": "1",
+  "toTokenAddress": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "toTokenSymbol": "USDC",
+  "toAmount": null,
+  "refundChain": "2",
+  "refundTokenAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "refundAmount": null
+}

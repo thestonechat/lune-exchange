@@ -1,0 +1,81 @@
+{
+  "code": 0,
+  "message": "successfully",
+  "data": {
+    "routeSummary": {
+      "tokenIn": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "amountIn": "100000000",
+      "amountInUsd": "100.006324117457",
+      "tokenOut": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "amountOut": "60473607167564092",
+      "amountOutUsd": "99.89304324135287",
+      "gas": "480498",
+      "gasPrice": "6000000",
+      "gasUsd": "0.004762250152373403",
+      "l1FeeUsd": "0.000027349310157612425",
+      "extraFee": {
+        "feeAmount": "5",
+        "chargeFeeBy": "currency_out",
+        "isInBps": true,
+        "feeReceiver": "0xa6bf7704d9c37b17ed8b35ca5a314dc98a64acb3"
+      },
+      "route": [
+        [
+          {
+            "pool": "0x0000efc4ec03a7c47d3a38a9be7ff1d52dd01b99",
+            "tokenIn": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+            "tokenOut": "0x4200000000000000000000000000000000000006",
+            "swapAmount": "100000000",
+            "amountOut": "60503859097112648",
+            "exchange": "lunarbase",
+            "poolType": "lunarbase",
+            "poolExtra": {
+              "blockHash": "0xa7dead36bb415c5c96bca4dcaa9a57e9cf16b486cbcfebb3b2f93bb3efffcbfa",
+              "blockNumber": 64248830,
+              "approvalAddress": "0x0000efc4ec03a7c47d3a38a9be7ff1d52dd01b99",
+              "n": true
+            },
+            "extra": {
+              "_ce": {
+                "prCnt": 1,
+                "tgtAmtOut": "60503859097112648",
+                "ces": [
+                  {
+                    "pool": "0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+                    "tokenIn": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                    "tokenOut": "0x4200000000000000000000000000000000000006",
+                    "swapAmount": "100000000",
+                    "amountOut": "60501149296708275",
+                    "exchange": "pancake-v3",
+                    "poolType": "pancake-v3",
+                    "poolExtra": {
+                      "swapFee": 100,
+                      "priceLimit": "1461446703485210103287273052203988822378723970341",
+                      "blockNumber": 64248819,
+                      "sB": 64248819
+                    },
+                    "extra": {
+                      "rAI": "0",
+                      "nSqrtRx96": "3220910319417710237127385",
+                      "nT": -202219
+                    },
+                    "gas": 109334
+                  }
+                ]
+              },
+              "_cs": "7858601639261557634",
+              "_ts": "1796040143",
+              "ri": "f063ef02AWJFfoPS"
+            },
+            "gas": 120000
+          }
+        ]
+      ],
+      "routerAddress": "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5",
+      "routeID": "f063ef02AWJFfoPS",
+      "checksum": "7858601639261557634",
+      "timestamp": 1796040143
+    },
+    "routerAddress": "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5"
+  }
+}

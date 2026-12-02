@@ -1,0 +1,67 @@
+---
+/**
+ * The questions, open in full: a reader scans the questions and reads the one they came for. A swap page brings its own
+ * (`items`), also given to search engines as FAQPage structured data.
+ */
+import type { Faq } from "@/components/pair/assets";
+import { EVM_WALLETS, SOLANA_WALLETS } from "@/components/wallet/wallet-catalog";
+import Section from "./section.astro";
+
+interface Props {
+  items?: readonly Faq[];
+}
+
+const wallets = [...SOLANA_WALLETS, ...EVM_WALLETS].map((w) => w.name);
+const listed = `${wallets.slice(0, -1).join(", ")} or ${wallets.at(-1)}`;
+
+const HOME_FAQ = [
+  {
+    q: "Does Lune hold my funds?",
+    a: "No. You either send to a one-time address that only your swap can spend from, or sign the swap in your own wallet. Lune never has your keys.",
+  },
+  {
+    q: "Do I need an account or KYC?",
+    a: "No. Open the page and swap. Lune stores no orders: your recent swaps live only in this browser.",
+  },
+  {
+    q: "How is the price chosen?",
+    a: "Lune picks the best price it finds for each quote, automatically, and shows the all-in cost before you swap. If connecting a wallet would get you more, the form shows how much.",
+  },
+  {
+    q: "Which wallets work?",
+    a: `Any wallet or exchange can send to a deposit address. To connect and sign, use ${listed}.`,
+  },
+  {
+    q: "Who can't use Lune Exchange?",
+    a: "Lune Exchange is run by a Wyoming LLC, so US sanctions law applies. Every address is checked against OFAC's sanctions list, listed addresses are refused, and some regions are blocked.",
+  },
+  {
+    q: "Is the code public?",
+    a: "Yes. It's open source on GitHub under the AGPL, so anyone can check how swaps and refunds work.",
+  },
+];
+const { items } = Astro.props;
+const faq = items ?? HOME_FAQ;
+/** FAQPage JSON-LD, safe inside a script element. */
+const structured =
+  items &&
+  JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  }).replace(/</g, "\\u003c");
+---
+
+<Section id="faq" title="Questions">
+  <dl class="border-b border-line">
+    {
+      faq.map(({ q, a }) => (
+        <div class="border-t border-line py-6 sm:py-7">
+          <dt class="font-display text-[24px] leading-tight tracking-[-0.01em] sm:text-[28px]">{q}</dt>
+          <dd class="mt-2.5 max-w-[60ch] text-[16px] leading-relaxed text-muted text-pretty">{a}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</Section>
+{structured && <script is:inline type="application/ld+json" set:html={structured} />}

@@ -1,0 +1,75 @@
+---
+/**
+ * Every swap page without a page of its own: the host rewrites `/swap/{pair}` here when no curated page matches (after
+ * the edge has redirected any other spelling to the canonical one: `web/middleware.ts`). The pair comes from the URL in
+ * the browser: an inline script names it in the h1 and title before the first paint, and the island sets the form to it
+ * once the token list loads. Not indexed: the curated pages are the ones meant for search.
+ */
+import { CHAINS } from "@lune-exchange/shared/chains";
+import { CHAIN_SLUGS, homeChainOf } from "@lune-exchange/shared/swap-slugs";
+import Close from "@/components/landing/close.astro";
+import Faq from "@/components/landing/faq.astro";
+import FirstScreen from "@/components/landing/first-screen.astro";
+import Hero from "@/components/landing/hero.astro";
+import Pair from "@/components/landing/pair.astro";
+import PopularSwaps from "@/components/landing/popular-swaps.astro";
+import Refunds from "@/components/landing/refunds.astro";
+import SiteFooter from "@/components/landing/site-footer.astro";
+import { ANY_PAIR, POPULAR } from "@/components/pair/copy";
+import HowItWorks from "@/components/pair/how-it-works.astro";
+import Base from "@/layouts/Base.astro";
+
+/** Chain slug → name, and a chain's coin → its chain's name: all the inline script needs (the edge has canonicalised). */
+const names = Object.fromEntries(Object.entries(CHAIN_SLUGS).map(([id, slug]) => [slug, CHAINS[id]?.name ?? id]));
+const homes = Object.fromEntries(
+  Object.entries(CHAINS).flatMap(([id, chain]) => (chain.coin && homeChainOf(chain.coin.toLowerCase()) === id ? [[chain.coin.toLowerCase(), chain.name]] : [])),
+);
+---
+
+<Base title="Swap · Lune Exchange" noindex>
+  <FirstScreen>
+    <Hero long>
+      <Fragment slot="title">
+        <span data-pair-found><span id="pair-from">Swap</span><br /><span id="pair-to" class="italic">any two tokens.</span></span>
+        <span data-pair-missing>No swap<br /><span class="italic">at this link.</span></span>
+        <script is:inline define:vars={{ names, homes }}>
+          const match = /^\/swap\/([a-z0-9]+(?:-[a-z0-9]+)?)-to-([a-z0-9]+(?:-[a-z0-9]+)?)\/?$/.exec(location.pathname);
+          const side = (text) => {
+            const [symbol, chain] = text.split("-");
+            return chain && !names[chain] ? null : { symbol: symbol.toUpperCase(), chain: chain ? names[chain] : null, home: homes[symbol] };
+          };
+          const from = match && side(match[1]);
+          const to = match && side(match[2]);
+          const same = from && to && from.symbol === to.symbol && (from.chain || from.home) === (to.chain || to.home);
+          if (from && to && !same) {
+            const both = from.symbol === to.symbol;
+            const name = (s) => (s.chain || (both && s.home) ? `${s.symbol} on ${s.chain || s.home}` : s.symbol);
+            document.getElementById("pair-from").textContent = `Swap ${name(from)}`;
+            document.getElementById("pair-to").textContent = `to ${name(to)}.`;
+            document.title = `Swap ${name(from)} to ${name(to)} · Lune Exchange`;
+          } else if (!/^\/swap\/?$/.test(location.pathname)) {
+            document.documentElement.dataset.pair = "missing";
+            document.title = "No swap at this link · Lune Exchange";
+          }
+        </script>
+      </Fragment>
+      <Fragment slot="sub">
+        <span data-pair-found>{ANY_PAIR.sub}</span>
+        <span data-pair-missing>{ANY_PAIR.missing}</span>
+      </Fragment>
+    </Hero>
+  </FirstScreen>
+  <div data-home>
+    <div data-pair-found>
+      <HowItWorks lead={ANY_PAIR.how.lead} steps={ANY_PAIR.how.steps} />
+      <Pair />
+      <Refunds />
+      <Faq />
+    </div>
+    <PopularSwaps id="popular" title="Popular swaps" links={POPULAR}>
+      Each has its own page: how the swap works, what it costs and how long it takes.
+    </PopularSwaps>
+    <Close />
+  </div>
+  <SiteFooter />
+</Base>

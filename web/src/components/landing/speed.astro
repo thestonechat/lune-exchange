@@ -1,0 +1,73 @@
+---
+/**
+ * How long a swap takes: three kinds of swap, each a span on one log time axis (static, no script). A swap page lights
+ * its own kind (`lit`) and dims the rest; a chain that confirms slowly (`slow`) gets its own span.
+ */
+import type { Tier } from "@/components/pair/copy";
+import SectionHalf from "./section-half.astro";
+
+interface Props {
+  lead?: string;
+  lit?: Tier;
+  /** The slow chain's name, for `lit: "slow"`. */
+  slow?: string;
+}
+const { lead = "Timed from sending to arrival, confirmations included. Every quote shows its own estimate.", lit, slow } = Astro.props;
+
+/** Where a duration sits on the axis: log scale, 1 second to 1 hour. */
+const at = (seconds: number) => `${((Math.log10(seconds) / Math.log10(3600)) * 100).toFixed(2)}%`;
+const TICKS = [
+  { label: "1 s", seconds: 1 },
+  { label: "10 s", seconds: 10 },
+  { label: "1 min", seconds: 60 },
+  { label: "10 min", seconds: 600 },
+  { label: "1 h", seconds: 3600 },
+];
+/** The typical spans; `open`: no fixed end (it waits on the chain). */
+const SPANS: { tier: Tier; name: string; value: string; from: number; to: number; open?: boolean }[] = [
+  { tier: "seconds", name: "On Solana, or within one EVM chain", value: "Seconds", from: 1, to: 15 },
+  { tier: "minute", name: "Most cross-chain swaps", value: "Under a minute", from: 10, to: 60 },
+  ...(lit === "slow" ? [{ tier: "slow" as const, name: `To or from ${slow}`, value: "Minutes", from: 60, to: 900, open: true }] : []),
+  { tier: "bitcoin", name: "To or from Bitcoin", value: "10 minutes or more", from: 600, to: 1800, open: true },
+];
+---
+
+<SectionHalf id="speed" title="How long a swap takes" lead={lead}>
+  <ol class="flex flex-1 flex-col justify-between gap-7">
+    {
+      SPANS.map(({ tier, name, value, from, to, open }) => (
+        <li aria-current={tier === lit ? "true" : undefined} class:list={[lit && tier !== lit && "opacity-40"]}>
+          <p class="flex flex-wrap items-baseline justify-between gap-x-4 text-[15px]">
+            {name}
+            <span class="text-[14px] text-muted">{value}</span>
+          </p>
+          <div class="relative mt-3 h-6">
+            {TICKS.map(({ seconds }) => (
+              <span aria-hidden class="absolute inset-y-0 w-px bg-line" style={`left: ${at(seconds)}`} />
+            ))}
+            <span
+              aria-hidden
+              class:list={[
+                "absolute inset-y-[9px] rounded-full",
+                open ? "bg-[linear-gradient(90deg,var(--color-accent)_55%,transparent)]" : "bg-accent",
+              ]}
+              style={`left: ${at(from)}; right: calc(100% - ${at(to)})`}
+            />
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+  <div aria-hidden class="relative mt-6 h-4 border-t border-line pt-3 font-mono text-[12px] text-muted">
+    {
+      TICKS.map(({ label, seconds }, i) => (
+        <span
+          class:list={["absolute top-3 whitespace-nowrap", i === 0 ? "" : i === TICKS.length - 1 ? "-translate-x-full" : "-translate-x-1/2"]}
+          style={`left: ${at(seconds)}`}
+        >
+          {label}
+        </span>
+      ))
+    }
+  </div>
+</SectionHalf>

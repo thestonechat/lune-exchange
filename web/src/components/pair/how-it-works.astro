@@ -1,0 +1,36 @@
+---
+/** How a swap goes, step by step, for one pair (or any, on a page built in the browser): numbered, on hairlines. */
+import Section from "@/components/landing/section.astro";
+import type { Step } from "./copy";
+
+interface Props {
+  lead: string;
+  steps: readonly Step[];
+}
+const { lead, steps } = Astro.props;
+---
+
+<Section id="how" title="How the swap works">
+  <p slot="lead">{lead}</p>
+  <ol class="panel flex flex-col p-6 sm:p-8">
+    {
+      steps.map(({ title, text }, i) => (
+        <li class:list={["grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 pb-5", i > 0 && "border-t border-line pt-5", i === steps.length - 1 && "pb-0"]}>
+          <span
+            aria-hidden
+            class:list={[
+              "mt-px inline-flex size-6 items-center justify-center rounded-full border font-mono text-[12px]",
+              i === steps.length - 1 ? "border-accent/50 bg-accent-soft text-accent-strong" : "border-line text-muted",
+            ]}
+          >
+            {i + 1}
+          </span>
+          <div>
+            <p class="text-[15px] font-medium">{title}</p>
+            <p class="mt-1 text-[14px] text-muted text-pretty">{text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</Section>

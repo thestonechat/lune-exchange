@@ -1,0 +1,7 @@
+{
+  "code": "AMOUNT_TOO_SMALL",
+  "msg": "Amount too small (min ~0.0006048 ETH)",
+  "data": {
+    "minAmountIn": 0.0006048
+  }
+}

@@ -1,0 +1,31 @@
+---
+/** What each side of a pair needs: the network you send on, and the address and fee you receive with. */
+import Section from "@/components/landing/section.astro";
+
+interface Props {
+  lead: string;
+  sides: readonly { title: string; notes: readonly string[] }[];
+}
+const { lead, sides } = Astro.props;
+---
+
+<Section id="before" title="Before you swap">
+  <p slot="lead">{lead}</p>
+  <div class="panel grid gap-2 p-2 sm:p-3">
+    {
+      sides.map(({ title, notes }) => (
+        <div class="rounded-[20px] border border-line bg-surface/70 p-5 sm:p-6">
+          <h3 class="text-[16px] font-medium">{title}</h3>
+          <ul class="mt-4 flex flex-col gap-3 text-[14px] text-muted">
+            {notes.map((note) => (
+              <li class="relative pl-5 text-pretty">
+                <span aria-hidden class="absolute top-[0.6em] left-0 size-1.5 rounded-full bg-accent/70" />
+                {note}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</Section>

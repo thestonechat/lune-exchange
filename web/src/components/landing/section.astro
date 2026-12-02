@@ -1,0 +1,35 @@
+---
+/**
+ * One landing section, one idea: a hairline across the page, then the serif title, a line or two under it (`lead`) and
+ * the detail (`more`) on the left, and the proof (`slot`) on the right; `wide` sets the proof under the words, across.
+ */
+interface Props {
+  id: string;
+  title: string;
+  wide?: boolean;
+}
+const { id, title, wide = false } = Astro.props;
+---
+
+<section id={id} aria-labelledby={`${id}-title`} class="container-page scroll-mt-4">
+  <div class:list={["grid gap-y-10 border-t border-line pt-10 pb-20 sm:pt-14 sm:pb-28 lg:grid-cols-12 lg:gap-x-6 lg:pt-24 lg:pb-40", wide && "lg:content-start"]}>
+    <div class:list={[wide ? "lg:col-span-8" : "lg:col-span-5"]}>
+      <h2 id={`${id}-title`} class="font-display text-[40px] leading-[1.02] tracking-[-0.02em] text-balance sm:text-[48px] lg:text-[60px]">{title}</h2>
+      {
+        Astro.slots.has("lead") && (
+          <div class="mt-5 max-w-[34rem] text-[17px] leading-relaxed text-muted text-pretty sm:mt-6 sm:text-[18px]">
+            <slot name="lead" />
+          </div>
+        )
+      }
+      {
+        Astro.slots.has("more") && (
+          <div class="mt-10 lg:mt-14">
+            <slot name="more" />
+          </div>
+        )
+      }
+    </div>
+    <div class:list={[wide ? "lg:col-span-12" : "lg:col-span-6 lg:col-start-7"]}><slot /></div>
+  </div>
+</section>

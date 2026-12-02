@@ -1,0 +1,139 @@
+{
+  "requestId": "0x17960389810a000fd1ac33d735b85b00921e56346644d5259ad24c7f5884a2be",
+  "steps": [
+    {
+      "id": "deposit",
+      "kind": "transaction",
+      "depositAddress": "0xd1D2f560e267f2e8EaB4da761f72b52fFeE47927",
+      "items": [
+        {
+          "status": "incomplete",
+          "data": {
+            "from": "0x000000000000000000000000000000000000dead",
+            "to": "0xd1D2f560e267f2e8EaB4da761f72b52fFeE47927",
+            "data": "0x",
+            "value": "100000000000000000",
+            "chainId": 1,
+            "gas": "27300",
+            "maxFeePerGas": "393212684",
+            "maxPriorityFeePerGas": "190779930"
+          },
+          "check": {
+            "endpoint": "/intents/status/v3?requestId=0x17960389810a000fd1ac33d735b85b00921e56346644d5259ad24c7f5884a2be",
+            "method": "GET"
+          }
+        }
+      ]
+    }
+  ],
+  "details": {
+    "operation": "swap",
+    "sender": "0x000000000000000000000000000000000000dead",
+    "recipient": "9kVesLigvCLyHsuFsX72SUVFDH5nG8TL2mE3ZwjRBJge",
+    "currencyIn": {
+      "currency": {
+        "chainId": 1,
+        "address": "0x0000000000000000000000000000000000000000",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "amount": "100000000000000000",
+      "minimumAmount": "100000000000000000"
+    },
+    "currencyOut": {
+      "currency": {
+        "chainId": 792703809,
+        "address": "11111111111111111111111111111111",
+        "symbol": "SOL",
+        "decimals": 9
+      },
+      "amount": "2314787343",
+      "minimumAmount": "2303213407"
+    },
+    "timeEstimate": 1,
+    "route": {
+      "origin": {
+        "inputCurrency": {
+          "currency": {
+            "chainId": 1,
+            "address": "0x0000000000000000000000000000000000000000",
+            "symbol": "ETH",
+            "decimals": 18
+          },
+          "amount": "100000000000000000",
+          "minimumAmount": "100000000000000000"
+        },
+        "outputCurrency": {
+          "currency": {
+            "chainId": 1,
+            "address": "0x0000000000000000000000000000000000000000",
+            "symbol": "ETH",
+            "decimals": 18
+          },
+          "amount": "100000000000000000",
+          "minimumAmount": "100000000000000000"
+        }
+      }
+    }
+  },
+  "protocol": {
+    "v2": {
+      "orderId": "0x2361cc34dd2a048b7d5ca7fed56df40da9d13914fbc6fc4ef5c920a8c740371f",
+      "orderData": {
+        "version": "v1",
+        "solverChainId": "base",
+        "solver": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+        "salt": "0x18098a567c8e79aba1a2d9db721828066364c0930e16e2561892819b282d625d",
+        "inputs": [
+          {
+            "payment": {
+              "chainId": "ethereum",
+              "currency": "0x0000000000000000000000000000000000000000",
+              "amount": "100000000000000000",
+              "weight": "1"
+            },
+            "refunds": [
+              {
+                "chainId": "ethereum",
+                "recipient": "0xAc996311c41FFCdA956c6D0A6aF0947Fd46D97CD",
+                "currency": "0x0000000000000000000000000000000000000000",
+                "minimumAmount": "0",
+                "deadline": 1811590981,
+                "extraData": "0x0000000000000000000000000729e2a4716d9f7dd17858d5d504426d228697f7"
+              },
+              {
+                "chainId": "solana",
+                "recipient": "9kVesLigvCLyHsuFsX72SUVFDH5nG8TL2mE3ZwjRBJge",
+                "currency": "11111111111111111111111111111111",
+                "minimumAmount": "0",
+                "deadline": 1811590981,
+                "extraData": "0x"
+              }
+            ]
+          }
+        ],
+        "output": {
+          "chainId": "solana",
+          "payments": [
+            {
+              "recipient": "9kVesLigvCLyHsuFsX72SUVFDH5nG8TL2mE3ZwjRBJge",
+              "currency": "11111111111111111111111111111111",
+              "minimumAmount": "2303213407",
+              "expectedAmount": "2314787343"
+            }
+          ],
+          "calls": [],
+          "deadline": 1811590981,
+          "extraData": "0x"
+        },
+        "fees": []
+      },
+      "paymentDetails": {
+        "chainId": "ethereum",
+        "depository": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
+        "currency": "0x0000000000000000000000000000000000000000",
+        "amount": "100000000000000000"
+      }
+    }
+  }
+}

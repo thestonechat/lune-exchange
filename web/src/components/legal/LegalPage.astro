@@ -1,0 +1,204 @@
+---
+/**
+ * A legal document (Terms, Privacy): static, no islands. The page's own `<h2 id>`s become its table of contents, so the
+ * headings are the one source for both.
+ */
+import { ArrowLeft } from "lucide-react";
+import SiteFooter from "@/components/landing/site-footer.astro";
+import { Lockup } from "@/components/ui/brand";
+import Base from "@/layouts/Base.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  /** ISO date, e.g. "2026-12-01". */
+  updated: string;
+}
+
+const { title, description, updated } = Astro.props;
+const body = await Astro.slots.render("default");
+const toc = [...body.matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map(([, id, html]) => ({ id, label: (html ?? "").replace(/<[^>]+>/g, "") }));
+const date = new Date(`${updated}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+const LINK = "block rounded-md py-1 text-muted transition-colors hover:text-ink";
+---
+
+<Base title={`${title} · Lune Exchange`} description={description} canonical={Astro.url.pathname.replace(/\/$/, "")}>
+  <header class="container-page flex h-16 items-center justify-between gap-6 pt-safe sm:h-20 sm:pt-0">
+    <a href="/" class="rounded-lg"><Lockup className="text-[24px] sm:text-[28px]" /></a>
+    <a href="/" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[14px] text-muted transition-colors hover:text-ink">
+      <ArrowLeft aria-hidden className="size-4" />
+      Back to swap
+    </a>
+  </header>
+
+  <main class="container-page pt-8 pb-16 sm:pt-14 lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16 xl:gap-x-24">
+    <div class="lg:col-start-2">
+      <h1 class="font-display text-[44px] leading-[1.05] tracking-[-0.01em] sm:text-[56px]">{title}</h1>
+      <p class="mt-3 text-[15px] text-muted">Last updated <time datetime={updated}>{date}</time></p>
+      <p class="mt-1 text-[13px] text-muted">Draft. Not legal advice. To be reviewed by counsel before launch.</p>
+    </div>
+
+    <details class="group mt-8 rounded-card border border-line bg-surface lg:hidden">
+      <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-[15px] [&::-webkit-details-marker]:hidden">
+        On this page
+        <span aria-hidden class="text-muted transition-transform duration-200 group-open:rotate-45">+</span>
+      </summary>
+      <ol class="border-t border-line px-4 py-3 text-[14px]">
+        {toc.map(({ id, label }) => <li><a href={`#${id}`} class={LINK}>{label}</a></li>)}
+      </ol>
+    </details>
+
+    <nav aria-label="On this page" class="hidden lg:row-span-2 lg:row-start-1 lg:block">
+      <div class="sticky top-8 max-h-[calc(100dvh-4rem)] overflow-y-auto pr-2">
+        <p class="text-[13px] font-medium tracking-wide text-muted uppercase">On this page</p>
+        <ol class="mt-3 text-[14px]">
+          {toc.map(({ id, label }) => <li><a href={`#${id}`} class={LINK}>{label}</a></li>)}
+        </ol>
+      </div>
+    </nav>
+
+    <article class="legal mt-10 max-w-[68ch] lg:col-start-2 lg:mt-12">
+      <Fragment set:html={body} />
+    </article>
+  </main>
+
+  <SiteFooter />
+</Base>
+
+<style>
+  /* Reading typography for the document's own HTML (rendered from the slot, so the rules reach it through :global). */
+  .legal {
+    font-size: 16px;
+    line-height: 1.7;
+    color: color-mix(in oklab, var(--color-ink) 88%, var(--color-muted));
+    text-wrap: pretty;
+  }
+  .legal :global(h2) {
+    margin-top: 3rem;
+    scroll-margin-top: 1.5rem;
+    font-family: var(--font-display);
+    font-size: 30px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+  .legal :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .legal :global(h3) {
+    margin-top: 1.75rem;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .legal :global(p),
+  .legal :global(ul),
+  .legal :global(ol),
+  .legal :global(table) {
+    margin-top: 1rem;
+  }
+  .legal :global(ul),
+  .legal :global(ol) {
+    padding-left: 1.25rem;
+  }
+  .legal :global(ul) {
+    list-style: disc;
+  }
+  .legal :global(ol) {
+    list-style: decimal;
+  }
+  .legal :global(li) {
+    margin-top: 0.375rem;
+    padding-left: 0.25rem;
+  }
+  .legal :global(li::marker) {
+    color: var(--color-muted);
+  }
+  .legal :global(strong) {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .legal :global(a) {
+    color: var(--color-accent-strong);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--color-accent) 45%, transparent);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.15s;
+  }
+  .legal :global(a:hover) {
+    text-decoration-color: currentColor;
+  }
+  .legal :global(.caps) {
+    font-size: 14px;
+    letter-spacing: 0.01em;
+  }
+  .legal :global(.note) {
+    border-left: 2px solid var(--color-warn);
+    padding: 0.25rem 0 0.25rem 1rem;
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+  .legal :global(.table-wrap) {
+    margin-top: 1rem;
+    overflow-x: auto;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+  .legal :global(table) {
+    width: 100%;
+    margin-top: 0;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .legal :global(th),
+  .legal :global(td) {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    vertical-align: top;
+    border-top: 1px solid var(--color-line);
+  }
+  .legal :global(thead th) {
+    border-top: 0;
+    background: var(--color-surface);
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  /* Phones: each row becomes a block, its cells labelled from the table's --c2/--c3 (the column names). */
+  @media (width < 40rem) {
+    .legal :global(:is(table, tbody, tr, td)) {
+      display: block;
+    }
+    .legal :global(thead) {
+      display: none;
+    }
+    .legal :global(tr + tr) {
+      border-top: 1px solid var(--color-line);
+    }
+    .legal :global(td) {
+      border-top: 0;
+      padding: 0.25rem 1rem;
+    }
+    .legal :global(td:first-child) {
+      padding-top: 1rem;
+      color: var(--color-ink);
+    }
+    .legal :global(td:last-child) {
+      padding-bottom: 1rem;
+    }
+    .legal :global(td:nth-child(2)::before) {
+      content: var(--c2);
+    }
+    .legal :global(td:nth-child(3)::before) {
+      content: var(--c3);
+    }
+    .legal :global(td:not(:first-child)::before) {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+  }
+</style>

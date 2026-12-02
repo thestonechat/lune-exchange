@@ -1,0 +1,57 @@
+---
+/**
+ * A curated swap page (`pairs.ts`), built at deploy: the landing's first screen with this pair's words and the swap
+ * form set to it (the island reads the pair from the URL), then what's particular to the pair. Other pairs are served
+ * by `swap/index.astro`, built in the browser.
+ */
+import Close from "@/components/landing/close.astro";
+import Faq from "@/components/landing/faq.astro";
+import FirstScreen from "@/components/landing/first-screen.astro";
+import Hero from "@/components/landing/hero.astro";
+import Pair from "@/components/landing/pair.astro";
+import PopularSwaps from "@/components/landing/popular-swaps.astro";
+import SiteFooter from "@/components/landing/site-footer.astro";
+import BeforeYouSwap from "@/components/pair/before-you-swap.astro";
+import { pairCopy } from "@/components/pair/copy";
+import HowItWorks from "@/components/pair/how-it-works.astro";
+import PairRefunds from "@/components/pair/pair-refunds.astro";
+import { CURATED } from "@/components/pair/pairs";
+import Base from "@/layouts/Base.astro";
+
+export function getStaticPaths() {
+  return CURATED.map((pair) => ({ params: { pair: pair.slug }, props: { copy: pairCopy(pair) } }));
+}
+
+const { copy } = Astro.props;
+const { from, to } = copy;
+const [first, second] = copy.h1;
+---
+
+<Base title={copy.title} description={copy.description} canonical={copy.path}>
+  <FirstScreen>
+    <Hero facts={copy.facts} long={copy.long}>
+      <Fragment slot="title">{first}<br /><span class="italic">{second}.</span></Fragment>
+      <Fragment slot="sub">{copy.sub}</Fragment>
+    </Hero>
+  </FirstScreen>
+  <div data-home>
+    <HowItWorks lead={copy.how.lead} steps={copy.how.steps} />
+    <Pair
+      costs={{ lead: copy.costs.lead, swapFee: copy.costs.swapFee, networkFee: copy.costs.networkFee }}
+      speed={{ lead: copy.speed.lead, lit: copy.tier, slow: copy.speed.slow }}
+      speedFirst={copy.costs.first === "speed"}
+    />
+    <BeforeYouSwap
+      lead={copy.sides.lead}
+      sides={[
+        { title: `Sending ${from.symbol}`, notes: copy.sides.send },
+        { title: `Receiving ${to.symbol}`, notes: copy.sides.receive },
+      ]}
+    />
+    <PairRefunds lead={copy.refunds.lead} cases={copy.refunds.cases} />
+    <Faq items={copy.faq} />
+    <PopularSwaps id="more" title="More swaps" links={copy.related} />
+    <Close />
+  </div>
+  <SiteFooter />
+</Base>

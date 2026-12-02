@@ -1,0 +1,19 @@
+---
+/** Unknown paths (the static host serves 404.html): the site's nav and footer, one line, and the orbit back to the swap. */
+import OrbitLink from "@/components/landing/orbit-link.astro";
+import SiteFooter from "@/components/landing/site-footer.astro";
+import SiteNav from "@/components/landing/site-nav.astro";
+import Base from "@/layouts/Base.astro";
+---
+
+<Base title="Page not found · Lune Exchange" noindex>
+  <SiteNav bare />
+  <main class="container-page flex min-h-[calc(100svh-12rem)] flex-col items-center justify-center pt-16 pb-24 text-center sm:pb-32">
+    <h1 class="font-display text-[46px] leading-[0.98] tracking-[-0.025em] text-balance sm:text-[72px]">There's nothing here.</h1>
+    <p class="mt-5 max-w-[28rem] text-[17px] leading-relaxed text-muted text-pretty sm:mt-6 sm:text-[18px]">
+      The link may be wrong or out of date. Your swaps still open from their own links.
+    </p>
+    <OrbitLink href="/#swap" class="mt-8 max-w-[380px] sm:mt-12">Click to swap</OrbitLink>
+  </main>
+  <SiteFooter />
+</Base>

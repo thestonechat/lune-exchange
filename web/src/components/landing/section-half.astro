@@ -1,0 +1,18 @@
+---
+/**
+ * One of a pair of landing sections (see `pair.astro`): the serif title, a line under it and the proof in a panel. Side by
+ * side from `lg`, where the pair shares rows (subgrid) so both leads and both panels line up and match in height.
+ */
+interface Props {
+  id: string;
+  title: string;
+  lead: string;
+}
+const { id, title, lead } = Astro.props;
+---
+
+<section id={id} aria-labelledby={`${id}-title`} class="flex scroll-mt-4 flex-col lg:row-span-3 lg:grid lg:grid-rows-subgrid">
+  <h2 id={`${id}-title`} class="font-display text-[40px] leading-[1.02] tracking-[-0.02em] text-balance sm:text-[48px] xl:text-[56px]">{title}</h2>
+  <p class="mt-5 max-w-[30rem] text-[17px] leading-relaxed text-muted text-pretty sm:mt-6 sm:text-[18px]">{lead}</p>
+  <div class="panel mt-8 flex flex-1 flex-col p-6 sm:mt-10 sm:p-8"><slot /></div>
+</section>

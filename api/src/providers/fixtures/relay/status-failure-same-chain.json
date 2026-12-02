@@ -1,0 +1,13 @@
+{
+  "status": "failure",
+  "details": "Failed swap",
+  "inTxHashes": ["0x41c357f99aeea894f18edcda66def1dcde47b0ef7d045913c698cb92982e6aea"],
+  "txHashes": [],
+  "updatedAt": 1796040446268,
+  "originChainId": 8453,
+  "destinationChainId": 8453,
+  "quoteCreatedAt": 1796040446191,
+  "failReason": "TRANSACTION_REVERTED",
+  "refundFailReason": "N/A",
+  "revertReason": null
+}

@@ -1,0 +1,327 @@
+---
+/**
+ * The hero's moon: Lune's mark (a body in a tilted orbit) drawn large behind the swap card. Two orbits stand for two
+ * chains; one light leaves the inner orbit, crosses to the outer one on a transfer ellipse and comes back, as a swap
+ * does. Vector only (gradients, no filters), built here, zero JS. Three layers: the far orbits, the moon (turned per
+ * layout so its lit side faces away from the words), and a light layer (near orbits, the travelling light), so the
+ * motion repaints nothing else. Each layout sets the moon's size, place, light and phase with custom properties.
+ */
+const R = 300; // moon radius
+const R1 = 380; // inner orbit
+const R2 = 450; // outer orbit
+const K = 0.3; // orbit plane seen at a tilt: vertical squash
+const TILT = -22; // the logo's angle
+const box = `${-2 * R} ${-2 * R} ${4 * R} ${4 * R}`;
+
+const rad = (TILT * Math.PI) / 180;
+const n = (v: number) => Math.round(v * 10) / 10;
+/** A point of the orbit plane, seen on screen. */
+const at = (x: number, y: number) => `${n(x * Math.cos(rad) - y * K * Math.sin(rad))} ${n(x * Math.sin(rad) + y * K * Math.cos(rad))}`;
+/** Half an ellipse of the orbit plane (axis on the plane's x) ending at (x, 0): through the far side when heading left. */
+const half = (rx: number, ry: number, x: number) => `A${n(rx)} ${n(ry * K)} ${TILT} 0 0 ${at(x, 0)}`;
+const ellipse = (r: number) => `M${at(r, 0)}${half(r, r, -r)}${half(r, r, r)}`;
+const near = (r: number) => `M${at(-r, 0)}${half(r, r, r)}`;
+// A transfer orbit between the two: periapsis on one, apoapsis on the other.
+const A = (R1 + R2) / 2;
+const B = Math.sqrt(R1 * R2);
+const loop = `M${at(R1, 0)}${half(A, B, -R2)}${half(R2, R2, R2)}${half(A, B, -R1)}${half(R1, R1, R1)}`;
+const transfer = `M${at(R1, 0)}${half(A, B, -R2)}M${at(R2, 0)}${half(A, B, -R1)}`;
+/**
+ * The light keeps its pace where it can be seen and hurries (×10) behind the moon and the box. What the box hides
+ * differs beside the words (the orbits' left ends show) and above them (the right side shows): one pace for each.
+ * Stretches: [end, as a share of the loop; speed].
+ */
+const pace = (stretches: [number, number][]) => {
+  let from = 0;
+  let time = 0;
+  const spans = stretches.map(([end, v]) => {
+    const span = (end - from) / v;
+    from = end;
+    return span;
+  });
+  const total = spans.reduce((a, b) => a + b);
+  return {
+    keyPoints: [0, ...stretches.map(([end]) => end)].join(";"),
+    keyTimes: ["0", ...spans.map((span) => ((time += span) / total).toFixed(3))].join(";"),
+  };
+};
+const PACES = {
+  beside: pace([[0.035, 1], [0.195, 10], [0.295, 1], [0.43, 10], [0.48, 1], [0.54, 4], [0.58, 1], [0.74, 10], [0.795, 1], [0.935, 10], [1, 1]]),
+  above: pace([[0.035, 1], [0.37, 10], [0.48, 1], [0.54, 4], [0.58, 1], [0.87, 10], [1, 1]]),
+};
+
+// The moon's own frame has the sun on +x; each layout turns it. Surface sits near the sunward limb, the part that shows.
+const polar = (rho: number, deg: number) => {
+  const t = (deg * Math.PI) / 180;
+  return { x: n(rho * Math.cos(t)), y: n(rho * Math.sin(t)), f: n(Math.sqrt(1 - (rho / R) ** 2)) };
+};
+/** Soft maria at polar (ρ, θ), foreshortened toward the limb: [ρ, θ, half-width along the limb, half-depth]. */
+const MARIA = (
+  [
+    [228, -58, 64, 40],
+    [246, -14, 48, 30],
+    [196, -96, 54, 36],
+    [188, 22, 72, 44],
+    [262, 38, 30, 20],
+  ] as const
+).map(([rho, deg, w, h]) => ({ ...polar(rho, deg), deg, w, h }));
+/** A crater at polar (ρ, θ) of radius r: a soft floor and, on its sunward side, the wall's shadow; foreshortened. */
+const CRATERS = (
+  [
+    [262, -36, 10],
+    [236, 6, 13],
+    [212, -78, 15],
+    [150, -40, 9],
+  ] as const
+).map(([rho, deg, r]) => {
+  const { x, y, f } = polar(rho, deg);
+  // In the crater's radial frame the sun is at -θ; the shadow is the disc less itself moved 0.4r away from the sun.
+  const t = (-deg * Math.PI) / 180;
+  const [ux, uy] = [Math.cos(t), Math.sin(t)];
+  const k = 0.4 * r;
+  const h = Math.sqrt(r * r - (k / 2) ** 2);
+  const p1 = `${n(-ux * k / 2 - uy * h)} ${n(-uy * k / 2 + ux * h)}`;
+  const p2 = `${n(-ux * k / 2 + uy * h)} ${n(-uy * k / 2 - ux * h)}`;
+  return {
+    r,
+    t: `translate(${x} ${y}) rotate(${deg}) scale(${f} 1)`,
+    shade: `M${p1}A${r} ${r} 0 1 1 ${p2}A${r} ${r} 0 0 0 ${p1}`,
+  };
+});
+/**
+ * The night side: a circle through the horns (0, ±R) crossing the sun's axis at x = t·R, the terminator's middle
+ * (a crescent for t > 0), its edge softened over ±s by its gradient.
+ */
+const night = (t: number, s: number) => {
+  const rho = (R * (t + 1 / t)) / 2;
+  const edge = (rho - s) / (rho + s);
+  return { cx: n(rho - t * R), r: n(rho + s), edge: edge.toFixed(4), mid: ((1 + edge) / 2).toFixed(4) };
+};
+const PHASES = { wide: night(0.08, 64), phone: night(0.86, 34) };
+---
+
+<div aria-hidden="true" data-home class="moon pointer-events-none absolute select-none">
+  <svg viewBox={box} class="moon-far">
+    <defs>
+      <linearGradient id="moon-ring" gradientUnits="userSpaceOnUse" x1={-R2} y1="0" x2={R2} y2="0">
+        <stop offset="0" stop-color="#8aaee0" stop-opacity="0.1"></stop>
+        <stop offset="0.45" stop-color="#8aaee0" stop-opacity="0.24"></stop>
+        <stop offset="1" stop-color="#a3c2ea" stop-opacity="0.5"></stop>
+      </linearGradient>
+    </defs>
+    <g class="moon-lines" fill="none" stroke="url(#moon-ring)">
+      <path d={ellipse(R1)}></path>
+      <path d={ellipse(R2)}></path>
+      <path d={transfer} class="moon-transfer"></path>
+    </g>
+  </svg>
+
+  <svg viewBox={box} class="moon-body">
+    <defs>
+      <radialGradient id="moon-halo" gradientUnits="userSpaceOnUse" cx={R * 0.12} cy="0" r={R * 2}>
+        <stop offset="0.45" stop-color="#8aaee0" stop-opacity="0.16"></stop>
+        <stop offset="0.56" stop-color="#8aaee0" stop-opacity="0.085"></stop>
+        <stop offset="0.7" stop-color="#8aaee0" stop-opacity="0.035"></stop>
+        <stop offset="0.85" stop-color="#8aaee0" stop-opacity="0.01"></stop>
+        <stop offset="1" stop-color="#8aaee0" stop-opacity="0"></stop>
+      </radialGradient>
+      <radialGradient id="moon-lit" gradientUnits="userSpaceOnUse" cx={R * 0.62} cy="0" r={R * 1.35}>
+        <stop offset="0" stop-color="#cbd8ea"></stop>
+        <stop offset="0.3" stop-color="#a2b6d2"></stop>
+        <stop offset="0.62" stop-color="#6c86ab"></stop>
+        <stop offset="1" stop-color="#3a5072"></stop>
+      </radialGradient>
+      <radialGradient id="moon-mare">
+        <stop offset="0" stop-color="#4f6688" stop-opacity="0.5"></stop>
+        <stop offset="0.6" stop-color="#4f6688" stop-opacity="0.32"></stop>
+        <stop offset="1" stop-color="#4f6688" stop-opacity="0"></stop>
+      </radialGradient>
+      <radialGradient id="moon-limb">
+        <stop offset="0.62" stop-color="#0a111d" stop-opacity="0"></stop>
+        <stop offset="1" stop-color="#0a111d" stop-opacity="0.32"></stop>
+      </radialGradient>
+      {
+        Object.entries(PHASES).map(([k, { edge, mid }]) => (
+          <radialGradient id={`moon-night-${k}`}>
+            <stop offset={edge} stop-color="#111c2f" stop-opacity="0.94"></stop>
+            <stop offset={mid} stop-color="#111c2f" stop-opacity="0.5"></stop>
+            <stop offset="1" stop-color="#111c2f" stop-opacity="0"></stop>
+          </radialGradient>
+        ))
+      }
+      <linearGradient id="moon-rim" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0.35" stop-color="#a3c2ea" stop-opacity="0.16"></stop>
+        <stop offset="1" stop-color="#e5ecf6" stop-opacity="0.75"></stop>
+      </linearGradient>
+      <clipPath id="moon-disc"><circle r={R}></circle></clipPath>
+    </defs>
+
+    <circle r={R * 2} fill="url(#moon-halo)"></circle>
+    <g clip-path="url(#moon-disc)">
+      <circle r={R} fill="url(#moon-lit)"></circle>
+      <g fill="url(#moon-mare)">
+        {MARIA.map(({ x, y, f, deg, w, h }) => <ellipse rx={n(h * f)} ry={w} transform={`translate(${x} ${y}) rotate(${deg})`}></ellipse>)}
+      </g>
+      <g class="moon-craters" fill="#3d5377">
+        {
+          CRATERS.map(({ r, t, shade }) => (
+            <g transform={t}>
+              <circle r={r} opacity="0.1"></circle>
+              <path d={shade} opacity="0.22"></path>
+            </g>
+          ))
+        }
+      </g>
+      <circle r={R} fill="url(#moon-limb)"></circle>
+      <!-- The night side, its soft edge the terminator: one phase per layout. Earthshine keeps the maria faintly there. -->
+      {Object.entries(PHASES).map(([k, { cx, r }]) => <circle class={`moon-night-${k}`} cx={-cx} r={r} fill={`url(#moon-night-${k})`}></circle>)}
+    </g>
+    <circle r={R - 0.5} fill="none" stroke="url(#moon-rim)" class="moon-rim"></circle>
+  </svg>
+
+  <svg viewBox={box} class="moon-light">
+    <defs>
+      <radialGradient id="moon-glint">
+        <stop offset="0" stop-color="#e5ecf6" stop-opacity="0.5"></stop>
+        <stop offset="0.35" stop-color="#a3c2ea" stop-opacity="0.16"></stop>
+        <stop offset="1" stop-color="#8aaee0" stop-opacity="0"></stop>
+      </radialGradient>
+      <!-- The light is hidden while it passes behind the moon (the orbit plane's far half). -->
+      <mask id="moon-front" maskUnits="userSpaceOnUse" x={-2 * R} y={-2 * R} width={4 * R} height={4 * R}>
+        <rect x={-2 * R} y={-2 * R} width={4 * R} height={4 * R} fill="#fff"></rect>
+        <circle r={R + 2} fill="#000" clip-path="url(#moon-far-half)"></circle>
+      </mask>
+      <clipPath id="moon-far-half"><rect x={-2 * R} y={-2 * R} width={4 * R} height={2 * R} transform={`rotate(${TILT})`}></rect></clipPath>
+    </defs>
+    <g class="moon-lines moon-near" fill="none" stroke="url(#moon-ring)">
+      <path d={near(R1)}></path>
+      <path d={near(R2)}></path>
+    </g>
+    <g mask="url(#moon-front)">
+      {
+        Object.entries(PACES).map(([k, { keyPoints, keyTimes }]) => (
+          <g class={`moon-traveller moon-pace-${k}`}>
+            <circle r="18" fill="url(#moon-glint)"></circle>
+            <circle r="3" fill="#e5ecf6"></circle>
+            <animateMotion dur="80s" repeatCount="indefinite" path={loop} calcMode="linear" keyPoints={keyPoints} keyTimes={keyTimes}></animateMotion>
+          </g>
+        ))
+      }
+      <g class="moon-resting" transform={`translate(${at(R2 * Math.cos(0.87), R2 * Math.sin(0.87))})`}>
+        <circle r="18" fill="url(#moon-glint)"></circle>
+        <circle r="3" fill="#e5ecf6"></circle>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<!-- Global (every class is the moon's own): scoping would stamp an attribute on each of its ~100 elements. -->
+<style is:global>
+  /*
+   * --r: the moon's radius; --x/--y: its centre from the #swap column's corner; --sun: where its light comes from
+   * (the terminator's horns sit a right angle from it).
+   */
+  .moon {
+    --r: 200px;
+    --x: calc(504px + clamp(48px, 100vw - 568px, 210px) - var(--r));
+    --y: calc(var(--r) + 28px);
+    --sun: -38deg;
+    width: calc(var(--r) * 4);
+    aspect-ratio: 1;
+    left: calc(var(--x) - var(--r) * 2);
+    top: calc(var(--y) - var(--r) * 2);
+  }
+  .moon-night-phone,
+  .moon-pace-beside {
+    display: none;
+  }
+  /* Beside the words: the moon sits behind the box's top right corner, sized to the room right of it. */
+  @media (width >= 64rem) {
+    .moon {
+      --o: clamp(0px, 50vw - 608px, 110px);
+      --w: 480px;
+      --r: min(300px, (var(--w) + var(--o) + 16px) / 2);
+      --x: calc(var(--w) + var(--o) - var(--r));
+      --y: calc(var(--r) + 8px);
+      --sun: -44deg;
+    }
+    .moon-pace-above {
+      display: none;
+    }
+    .moon-pace-beside {
+      display: inline;
+    }
+  }
+  @media (width >= 80rem) {
+    .moon {
+      --w: 504px;
+    }
+  }
+  /* Room to its right: the moon shows a side as well as its top, so the light comes from lower. */
+  @media (width >= 88rem) {
+    .moon {
+      --sun: -22deg;
+    }
+  }
+  /*
+   * Phones: the form is the screen, so the moon rises at the foot of the hero, under the words, lit from above: a
+   * horizon on the hero's clipped bottom edge (#swap is static there, so this sits on the hero wrapper).
+   */
+  @media (width < 40rem) {
+    .moon {
+      --r: 260px;
+      --sun: -84deg;
+      top: auto;
+      left: calc(50% - var(--r) * 2);
+      bottom: calc(var(--r) * -3 + 60px);
+      /* The dome sinks into the page at the hero's foot instead of meeting a hard clip. */
+      mask-image: linear-gradient(#000 calc(var(--r) + 16px), transparent calc(var(--r) + 60px));
+    }
+    .moon-far,
+    .moon-light,
+    .moon-craters,
+    .moon-night-wide {
+      display: none;
+    }
+    .moon-night-phone {
+      display: inline;
+    }
+  }
+  .moon svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .moon-body {
+    rotate: var(--sun);
+  }
+  .moon-rim {
+    stroke-width: 1.25;
+    vector-effect: non-scaling-stroke;
+  }
+  .moon-lines path {
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+  .moon-far .moon-lines {
+    opacity: 0.6;
+  }
+  .moon-lines .moon-transfer {
+    stroke-dasharray: 1 7;
+    stroke-linecap: round;
+    opacity: 0.8;
+  }
+  .moon-resting {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .moon-traveller {
+      display: none;
+    }
+    .moon-resting {
+      display: inline;
+    }
+  }
+</style>

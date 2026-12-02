@@ -1,0 +1,17 @@
+# Secrets: never commit
+.env*
+!.env.example
+.keys/
+
+# Dependencies and builds
+node_modules/
+dist/
+.astro/
+.vercel/
+*.tsbuildinfo
+
+# Test output
+test-results/
+playwright-report/
+
+.DS_Store

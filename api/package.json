@@ -1,0 +1,22 @@
+{
+  "name": "@lune-exchange/api",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "dev": "bun --env-file=../.env --hot src/index.ts",
+    "start": "bun --env-file=../.env src/index.ts",
+    "test": "bun test src",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@lune-exchange/shared": "workspace:*",
+    "@mayanfinance/swap-sdk": "16.1.0",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.98.4",
+    "hono": "^4.13.8",
+    "viem": "2.40.3",
+    "zod": "^4.6.7"
+  }
+}

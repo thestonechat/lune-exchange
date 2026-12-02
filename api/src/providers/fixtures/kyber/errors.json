@@ -1,0 +1,35 @@
+{
+  "routeNotFound": {
+    "code": 4008,
+    "message": "route not found",
+    "details": null,
+    "requestId": "26720e6a-559f-4fe3-9429-613f266bd7ee"
+  },
+  "tokenNotFound": {
+    "code": 4011,
+    "message": "token not found",
+    "details": null,
+    "requestId": "3617b3e2-dc6b-4a74-bb1a-04481ecedb43"
+  },
+  "tooLarge": {
+    "code": 4009,
+    "message": "amountIn is greater than max allowed",
+    "details": null,
+    "requestId": "813eaae7-5336-48a8-a5d5-17c1f677ac51"
+  },
+  "badRequest": {
+    "code": 4000,
+    "message": "bad request",
+    "details": [
+      {
+        "fieldViolations": [
+          {
+            "field": "amountIn",
+            "description": "invalid"
+          }
+        ]
+      }
+    ],
+    "requestId": "2fa91b8f-ab4e-4f79-8bec-3537e5b56b99"
+  }
+}
