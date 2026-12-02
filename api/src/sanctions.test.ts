@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, mock, spyOn, test } from "bun:test";
 import * as envModule from "./env";
 import { ApiFailure } from "./http";
-import { normalize, parseSdn, screen, setSanctioned } from "./sanctions";
+import { normalize, parseSdn, sanctionsLoaded, sanctionsReady, screen, setSanctioned } from "./sanctions";
 
 afterEach(() => mock.restore());
 
@@ -60,5 +60,56 @@ describe("screen", () => {
     expect(refusal(() => screen([SOL], "browse"))).toBeNull();
     expect(refusal(() => screen([SOL], "transact"))).toBe("unavailable");
     expect(refusal(() => screen([EVM], "browse"))).toBe("restricted");
+  });
+});
+
+describe("sanctionsReady", () => {
+  /** An SDN.XML with `count` addresses (fewer than 100 is refused as a changed format). */
+  const entry = (i: number) => `<idType>Digital Currency Address - ETH</idType><idNumber>0x${i.toString(16).padStart(40, "0")}</idNumber>`;
+  const sdn = (count: number) => Array.from({ length: count }, (_, i) => entry(i)).join("");
+  const answer = (body: string) => Promise.resolve(new Response(body));
+  const fakeFetch = (respond: (url: string | URL | Request) => Promise<Response>) => spyOn(globalThis, "fetch").mockImplementation(respond as typeof fetch);
+
+  test("returns at once when the list is loaded", async () => {
+    setSanctioned([SOL]);
+    const fetching = spyOn(globalThis, "fetch");
+    await sanctionsReady();
+    expect(fetching).not.toHaveBeenCalled();
+  });
+
+  test("on a cold start, waits for one shared download, then transactions are screened", async () => {
+    setSanctioned(null);
+    const fetching = fakeFetch(() => answer(`${sdn(120)}<idType>Digital Currency Address - SOL</idType><idNumber>${SOL}</idNumber>`));
+    await Promise.all([sanctionsReady(), sanctionsReady()]);
+    expect(fetching).toHaveBeenCalledTimes(1);
+    expect(sanctionsLoaded()).toBe(true);
+    expect(refusal(() => screen([SOL], "transact"))).toBe("restricted");
+    expect(refusal(() => screen([EVM], "transact"))).toBeNull();
+  });
+
+  test("gives up after maxWaitMs, and transactions stay refused", async () => {
+    setSanctioned(null);
+    let finish = (_: Response) => {};
+    fakeFetch(() => new Promise<Response>((resolve) => (finish = resolve)));
+    const started = Date.now();
+    await sanctionsReady(20);
+    expect(Date.now() - started).toBeLessThan(1_000);
+    expect(refusal(() => screen([SOL], "transact"))).toBe("unavailable");
+    finish(new Response(sdn(150)));
+    await sanctionsReady(); // the download under way, not a new one
+    expect(sanctionsLoaded()).toBe(true);
+  });
+
+  test("a failed download leaves transactions refused, and the next request tries again", async () => {
+    setSanctioned(null);
+    let count = 5;
+    const fetching = fakeFetch(() => answer(sdn(count)));
+    spyOn(console, "error").mockImplementation(() => {});
+    await sanctionsReady();
+    expect(refusal(() => screen([SOL], "transact"))).toBe("unavailable");
+    count = 150;
+    await sanctionsReady();
+    expect(fetching).toHaveBeenCalledTimes(2);
+    expect(sanctionsLoaded()).toBe(true);
   });
 });

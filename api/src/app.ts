@@ -25,7 +25,7 @@ import { env } from "./env";
 import { geoBlock } from "./geo";
 import { ApiFailure, clientIp, failureOf, parseBody, parseQuery, rateLimit } from "./http";
 import { prepareRefund, refundBalance, sendRefund } from "./refunds";
-import { sanctionsLoaded, screen } from "./sanctions";
+import { sanctionsLoaded, sanctionsReady, screen } from "./sanctions";
 import { createOrder, evmDeposit, noteDeposit, orderStatus, quoteSwap, solanaDeposit, statusQuerySchema, walletStatus, walletSwap } from "./swaps";
 import { walletSwapStatus } from "./wallet-swap-status";
 
@@ -45,6 +45,12 @@ const limit = (bucket: string, perMinute: number) =>
     rateLimit(c.get("client"), bucket, perMinute);
     await next();
   });
+
+/** Routes that can move funds wait for the sanctions list on a cold start (see sanctionsReady) before they screen. */
+const listReady = createMiddleware(async (_c, next) => {
+  await sanctionsReady();
+  await next();
+});
 
 export function createApp() {
   const { CORS_ORIGINS, CLIENT_IP_HEADER } = env();
@@ -87,26 +93,26 @@ export function createApp() {
     screen([request.recipient, request.owner, ...(request.wallets ?? [])], "browse");
     return c.json(await quoteSwap(request));
   });
-  app.post("/order", geoBlock, limit("order", 20), async (c) => {
+  app.post("/order", geoBlock, limit("order", 20), listReady, async (c) => {
     const request = await parseBody(c.req.raw, orderRequestSchema);
     screen([request.recipient, request.refundTo, request.owner, ...(request.wallets ?? [])], "transact");
     return c.json(await createOrder(request));
   });
   app.get("/order", geoBlock, limit("status", 120), async (c) => c.json(await orderStatus(parseQuery(c.req.raw, statusQuerySchema))));
   app.post("/order/deposit", geoBlock, limit("deposit", 20), async (c) => c.json(await noteDeposit(await parseBody(c.req.raw, depositNoticeSchema))));
-  app.post("/solana/deposit", geoBlock, limit("solana-deposit", 20), async (c) => {
+  app.post("/solana/deposit", geoBlock, limit("solana-deposit", 20), listReady, async (c) => {
     const { id, owner } = await parseBody(c.req.raw, solanaDepositRequestSchema);
     screen([owner], "transact");
     return c.json(await solanaDeposit(id, owner));
   });
-  app.post("/evm/deposit", geoBlock, limit("evm-deposit", 20), async (c) => {
+  app.post("/evm/deposit", geoBlock, limit("evm-deposit", 20), listReady, async (c) => {
     const { id, owner } = await parseBody(c.req.raw, evmDepositRequestSchema);
     screen([owner], "transact");
     return c.json(await evmDeposit(id, owner));
   });
   // A swap a connected wallet signs (/jupiter/swap: the older name, still answered).
   for (const path of ["/wallet/swap", "/jupiter/swap"])
-    app.post(path, geoBlock, limit("wallet-swap", 30), async (c) => {
+    app.post(path, geoBlock, limit("wallet-swap", 30), listReady, async (c) => {
       const request = await parseBody(c.req.raw, walletSwapRequestSchema);
       screen([request.owner, request.recipient], "transact");
       return c.json(await walletSwap(request));
@@ -119,22 +125,22 @@ export function createApp() {
     screen([request.recipient], "browse");
     return c.json(await claimQuote(request));
   });
-  app.post("/claim", geoBlock, limit("claim", 20), async (c) => {
+  app.post("/claim", geoBlock, limit("claim", 20), listReady, async (c) => {
     const request = await parseBody(c.req.raw, claimRequestSchema);
     screen([request.recipient], "transact");
     return c.json(await createClaim(request));
   });
-  app.post("/claim/submit", geoBlock, limit("claim-submit", 20), async (c) =>
+  app.post("/claim/submit", geoBlock, limit("claim-submit", 20), listReady, async (c) =>
     c.json(await submitClaim((await parseBody(c.req.raw, claimSubmitSchema)).signed)),
   );
   // Origin-chain refunds (shared/src/contracts/refund.ts): the address typed and the refund key's address are screened, and the signed transfer's recipient again.
   app.get("/refund/balance", geoBlock, limit("refund-balance", 60), async (c) => c.json(await refundBalance(parseQuery(c.req.raw, refundBalanceQuerySchema))));
-  app.post("/refund/prepare", geoBlock, limit("refund-prepare", 30), async (c) => {
+  app.post("/refund/prepare", geoBlock, limit("refund-prepare", 30), listReady, async (c) => {
     const request = await parseBody(c.req.raw, refundPrepareRequestSchema);
     screen([request.from, request.to], "transact");
     return c.json(await prepareRefund(request));
   });
-  app.post("/refund/send", geoBlock, limit("refund-send", 20), async (c) => {
+  app.post("/refund/send", geoBlock, limit("refund-send", 20), listReady, async (c) => {
     const request = await parseBody(c.req.raw, refundSendSchema);
     screen([request.from, request.to], "transact");
     return c.json(await sendRefund(request));

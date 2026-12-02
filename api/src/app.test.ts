@@ -42,16 +42,20 @@ describe("routes", () => {
     expect((await post("/quote", { ...SWAP, wallets: ["a", "b", "c"] })).status).toBe(400);
   });
 
-  test("orders wait while the sanctions list has never loaded", async () => {
+  test("orders wait for the sanctions list, and are refused if it can't load", async () => {
     sanctions.setSanctioned(null);
-    const fetching = spyOn(globalThis, "fetch");
+    spyOn(console, "error").mockImplementation(() => {});
+    const fetching = spyOn(globalThis, "fetch").mockImplementation((async (_url: string | URL | Request): Promise<Response> => {
+      throw new Error("offline");
+    }) as typeof fetch);
     const response = await post("/order", {
       ...SWAP,
       recipient: "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
       refundTo: "42RLPACwZPx3vYYmxSueqsogfynBDqXK298EDsNoyoHi",
     });
     expect(await errorOf(response)).toMatchObject({ status: 503, code: "unavailable" });
-    expect(fetching).not.toHaveBeenCalled();
+    // Only the list was asked for: no provider.
+    expect(fetching.mock.calls.map(([url]) => String(url))).toEqual([envModule.env().SANCTIONS_URL]);
   });
 
   test("geo-block refuses blocked regions on swap routes only", async () => {

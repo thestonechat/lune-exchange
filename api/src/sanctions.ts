@@ -3,9 +3,9 @@
  * SDN list (its "Digital Currency Address - XBT/ETH/…" ids), downloaded from OFAC's Sanctions List Service at start
  * and once a day after (SANCTIONS_URL), plus any SANCTIONS_EXTRA. A failed refresh keeps the last good list.
  *
- * Until the list has loaded once (a cold start with OFAC unreachable), browsing quotes is screened against the extras
- * only: a quote moves and reserves nothing. Anything that can move funds (an order, a transaction to sign) is refused
- * as unavailable instead, so no swap starts unscreened.
+ * Until the list has loaded once (a cold start, or OFAC unreachable), browsing quotes is screened against the extras
+ * only: a quote moves and reserves nothing. Anything that can move funds (an order, a transaction to sign) first waits
+ * for the list (sanctionsReady), and is refused as unavailable if it still hasn't loaded, so no swap starts unscreened.
  */
 import { env } from "./env";
 import { ApiFailure } from "./http";
@@ -55,10 +55,26 @@ async function refresh() {
   }
 }
 
+let loading: Promise<void> | null = null;
+/** One download at a time: callers share the one under way. */
+const load = () => (loading ??= refresh().finally(() => (loading = null)));
+
 /** Loads the list in the background and refreshes it daily. Never blocks or fails the boot. */
 export function startSanctionsRefresh() {
-  void refresh();
-  setInterval(refresh, REFRESH_MS).unref();
+  void load();
+  setInterval(load, REFRESH_MS).unref();
+}
+
+/**
+ * Until the list has loaded once, waits for it (starting a download if none is under way) for at most `maxWaitMs`.
+ * On a serverless cold start, the first request that could move funds waits for the list instead of being refused;
+ * if it still isn't there, `screen` refuses as before.
+ */
+export async function sanctionsReady(maxWaitMs = 30_000) {
+  if (listed) return;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  await Promise.race([load(), new Promise((resolve) => (timer = setTimeout(resolve, maxWaitMs)))]);
+  clearTimeout(timer);
 }
 
 const isSanctioned = (address: string) => {
