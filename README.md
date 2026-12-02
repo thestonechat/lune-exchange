@@ -145,6 +145,8 @@ Provider tests run against recorded answers in `api/src/providers/fixtures/`; no
 
 The web app is a static site (`web/dist`); the API runs anywhere Bun does (`cd api && bun run start`, which loads the root `.env`). Serve the API under `/api` on the site's origin, or set `PUBLIC_API_URL` and list the site in `CORS_ORIGINS`. Behind a proxy, set `CLIENT_IP_HEADER` (rate limits) and, for the geo-block, make sure the edge sets country headers.
 
+On Vercel, the site and the API are two projects with root directories `web/` and `api/`. `api/vercel.json` bundles the API into one file (`bun run build`, only `hono` left external for Vercel's Hono preset) and runs it on the Bun runtime. Set `CLIENT_IP_HEADER=x-real-ip`; the geo-block reads Vercel's country headers by default.
+
 If you run a modified copy for others, the AGPL asks you to offer them its source: keep the GitHub link in the footer pointing at your fork. Use your own name and logo, and your own terms and privacy policy: the ones here describe the operator's own service.
 
 ## Licence and third-party material

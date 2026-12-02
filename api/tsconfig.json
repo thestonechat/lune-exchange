@@ -1,7 +1,4 @@
 {
   "extends": "../tsconfig.base.json",
-  // Repeated from the base: Vercel's TypeScript step reads only this file's own compilerOptions and fills in a missing
-  // target or module with its defaults (module NodeNext with strict off), which would override the base.
-  "compilerOptions": { "target": "ES2023", "module": "ESNext" },
-  "include": ["src/**/*.ts", "server.ts"]
+  "include": ["src/**/*.ts"]
 }
