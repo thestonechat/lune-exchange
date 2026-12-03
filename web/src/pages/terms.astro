@@ -1,20 +1,22 @@
 ---
 /**
  * Terms of Service. Structure follows established non-custodial interface terms (e.g. Uniswap Labs' and Jupiter's);
- * the text is our own. Placeholders live in components/legal/operator.ts. Notes marked "For counsel" are decisions
- * to make before launch, and go with the draft line.
+ * the text is our own. Operator details live in components/legal/operator.ts.
+ *
+ * Open questions for counsel: the Restricted Territory list (Syria after the 2025 changes to the U.S. program; Russia
+ * and Belarus; the EU and UK for licensing or marketing reasons), and section 20 (courts now; binding individual
+ * arbitration with a class-action waiver and a 30-day opt-out is the common alternative in U.S. crypto interface terms).
  */
 import LegalPage from "@/components/legal/LegalPage.astro";
-import { ADDRESS, CONTACT_EMAIL, DOMAIN, OPERATOR } from "@/components/legal/operator";
+import { CONTACT_EMAIL, DOMAIN, OPERATOR } from "@/components/legal/operator";
 import { GITHUB_URL, PRIVACY_URL } from "@/components/landing/links";
 ---
 
 <LegalPage
   title="Terms of Service"
   description="The terms for using Lune Exchange, a non-custodial interface for swapping crypto assets through third-party routes."
-  updated="2026-12-01"
+  updated="2026-12-03"
 >
-  <!-- Draft. Not legal advice. To be reviewed by counsel before launch. -->
   <h2 id="about">1. About these Terms</h2>
   <p>
     These Terms of Service ("<strong>Terms</strong>") are an agreement between you and {OPERATOR}, a Wyoming limited liability company ("<strong>Lune</strong>", "<strong>we</strong>", "<strong>us</strong>"). They cover your use of Lune Exchange: the website at {DOMAIN}, the
@@ -159,12 +161,8 @@ import { GITHUB_URL, PRIVACY_URL } from "@/components/landing/links";
     <li>located, organised or ordinarily resident in a Restricted Territory, or acting for anyone who is.</li>
   </ul>
   <p>
-    "<strong>Restricted Territory</strong>" means any country or region subject to comprehensive U.S. sanctions or embargo, currently including Cuba, Iran, North Korea, and the Crimea, Donetsk and Luhansk regions of Ukraine, and any other place where using the
-    Interface would be illegal.
-  </p>
-  <p class="note">
-    For counsel: confirm the list. Syria's status after the 2025 changes to the U.S. Syria sanctions program; whether to add Russia and Belarus (not comprehensively embargoed, but heavily sanctioned); and whether to restrict the EU and UK, or other places, for
-    licensing or marketing reasons.
+    "<strong>Restricted Territory</strong>" means Cuba, Iran, North Korea, Syria, and the Crimea, Donetsk and Luhansk regions of Ukraine; any other country or region subject to comprehensive U.S. sanctions or embargo; and any other place where using the
+    Interface would be illegal or that we choose to restrict.
   </p>
   <p>
     We check the receive, refund and connected-wallet addresses you give us against the digital currency addresses on OFAC's sanctions list and refuse those that match (we don't see or screen the address you send a deposit from, unless it is your connected wallet), and we may block access from Restricted Territories based on your location. These measures are imperfect and don't shift your responsibility to us. You must not
@@ -279,17 +277,8 @@ import { GITHUB_URL, PRIVACY_URL } from "@/components/landing/links";
     <strong>Talk to us first.</strong> Before starting any formal proceeding, you agree to contact us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with a description of the dispute and give us 60 days to try to resolve it informally. We'll do the same
     for you.
   </p>
-  <p class="note">
-    For counsel: choose one of the two options below. Option A (binding individual arbitration with a class-action waiver and a 30-day opt-out) is common in U.S. crypto interface terms; Option B (courts) is simpler. Consider consumer-law limits on arbitration and
-    venue for users outside the U.S., and mass-arbitration provisions.
-  </p>
   <p>
-    <strong>[Option A: Arbitration.]</strong> Any dispute that isn't resolved informally will be settled by binding arbitration administered by [the American Arbitration Association under its Consumer Arbitration Rules], before a single arbitrator, seated in
-    [city], Wyoming, or held remotely. Either party may instead bring an individual claim in small-claims court, or seek an injunction in court for infringement of intellectual property. <strong>You and we each waive the right to a jury trial and to take part in a class, collective or representative action.</strong> Claims may be brought only individually, and the arbitrator may not consolidate claims or award class-wide relief. If this class-action waiver is found unenforceable for a claim, that claim will proceed in court, not in arbitration. You may opt out of this
-    arbitration agreement by emailing us within 30 days after you first accept these Terms.
-  </p>
-  <p>
-    <strong>[Option B: Courts.]</strong> Any dispute that isn't resolved informally will be brought exclusively in the state or federal courts located in [county], Wyoming, and you and we consent to their jurisdiction and venue.
+    <strong>Courts.</strong> Any dispute that isn't resolved informally will be brought exclusively in the state courts of Wyoming or the United States District Court for the District of Wyoming, and you and we consent to their jurisdiction and venue.
   </p>
   <p>Any claim must be brought within one year after it arises, or it is permanently barred, to the extent the law allows.</p>
 
@@ -314,8 +303,7 @@ import { GITHUB_URL, PRIVACY_URL } from "@/components/landing/links";
 
   <h2 id="contact">23. Contact</h2>
   <p>
-    {OPERATOR}<br />
-    {ADDRESS}<br />
+    {OPERATOR}, a Wyoming limited liability company<br />
     <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
   </p>
 </LegalPage>

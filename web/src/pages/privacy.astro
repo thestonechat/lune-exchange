@@ -1,19 +1,21 @@
 ---
 /**
  * Privacy Policy. It describes what the code in this repository does (api/src, web/src): keep the two in step when
- * either changes. Placeholders live in components/legal/operator.ts.
+ * either changes. Operator details live in components/legal/operator.ts.
+ *
+ * Open question for counsel: whether an EU or UK representative (GDPR Art. 27) is needed, or whether the Interface
+ * should not target those users.
  */
 import LegalPage from "@/components/legal/LegalPage.astro";
-import { ADDRESS, CONTACT_EMAIL, DOMAIN, HOST, OPERATOR } from "@/components/legal/operator";
+import { CONTACT_EMAIL, DOMAIN, HOST, OPERATOR } from "@/components/legal/operator";
 import { GITHUB_URL, TERMS_URL } from "@/components/landing/links";
 ---
 
 <LegalPage
   title="Privacy Policy"
   description="What Lune Exchange collects, why, who receives it, and what stays only in your browser. No accounts, no cookies, no analytics."
-  updated="2026-12-01"
+  updated="2026-12-03"
 >
-  <!-- Draft. Not legal advice. To be reviewed by counsel before launch. -->
   <h2 id="who">1. Who we are</h2>
   <p>
     Lune Exchange (the "<strong>Interface</strong>", at {DOMAIN}) is operated by {OPERATOR}, a Wyoming limited liability company ("<strong>Lune</strong>", "<strong>we</strong>", "<strong>us</strong>"). We are responsible for the personal data described here
@@ -69,12 +71,12 @@ import { GITHUB_URL, TERMS_URL } from "@/components/landing/links";
         <tr>
           <td><strong>Application logs</strong>: for each request, its method, path, response status and duration</td>
           <td>To run and fix the service.</td>
-          <td>As long as our hosting provider keeps logs: [log retention period]. These lines contain no IP addresses, query strings, addresses or request bodies. Error logs may contain error messages from Routes or networks, which can include a blockchain address or transaction hash.</td>
+          <td>Up to 30 days, as our hosting provider keeps them. These lines contain no IP addresses, query strings, addresses or request bodies. Error logs may contain error messages from Routes or networks, which can include a blockchain address or transaction hash.</td>
         </tr>
         <tr>
           <td><strong>Hosting provider logs</strong>: IP address, user agent, time, and the full requested URL, which can contain an order reference (for Relay orders, this includes your receive and refund addresses and amounts), a deposit or refund-key address, or a transaction hash</td>
           <td>Recorded by {HOST} to deliver and secure the service.</td>
-          <td>Under {HOST}'s own retention policy: [log retention period].</td>
+          <td>Under {HOST}'s own retention policy. The logs available to us are kept for up to 30 days.</td>
         </tr>
         <tr>
           <td><strong>Emails you send us</strong></td>
@@ -214,7 +216,6 @@ import { GITHUB_URL, TERMS_URL } from "@/components/landing/links";
     We process your data to provide the Interface you ask to use (performance of a contract with you), and for our legitimate interests in keeping it secure and available, preventing abuse, and complying with the sanctions laws that apply to us. You have the right
     to access, correct, delete, restrict or object to our processing of your data, and to receive it in a portable format, as the law provides. You can also complain to your data protection authority.
   </p>
-  <p class="note">For counsel: whether an EU or UK representative (GDPR Art. 27) is needed, or whether the Interface should not target those users.</p>
   <h3>California and other U.S. states</h3>
   <p>
     Where state privacy laws such as the California Consumer Privacy Act apply, you have the right to know what personal information we collect, use and disclose; to ask us to delete or correct it; and not to be discriminated against for using these rights. In
@@ -235,8 +236,7 @@ import { GITHUB_URL, TERMS_URL } from "@/components/landing/links";
 
   <h2 id="contact">12. Contact</h2>
   <p>
-    {OPERATOR}<br />
-    {ADDRESS}<br />
+    {OPERATOR}, a Wyoming limited liability company<br />
     <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
   </p>
 </LegalPage>
