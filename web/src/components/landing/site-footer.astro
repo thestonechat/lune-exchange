@@ -2,7 +2,7 @@
 /** The footer: lockup, legal links, who runs it. */
 import { OPERATOR } from "@/components/legal/operator";
 import { Lockup } from "@/components/ui/brand";
-import { GITHUB_URL, PRIVACY_URL, TERMS_URL } from "./links";
+import { DISCORD_URL, GITHUB_URL, PRIVACY_URL, TERMS_URL } from "./links";
 
 const LINK = "transition-colors hover:text-ink";
 ---
@@ -10,10 +10,11 @@ const LINK = "transition-colors hover:text-ink";
 <footer data-home class="container-page">
   <div class="flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
     <a href="/" class="self-start rounded-lg"><Lockup className="text-[24px]" /></a>
-    <nav aria-label="Legal" class="flex gap-6 text-[14px] text-muted">
+    <nav aria-label="Links" class="flex gap-6 text-[14px] text-muted">
       <a href={TERMS_URL} class={LINK}>Terms</a>
       <a href={PRIVACY_URL} class={LINK}>Privacy</a>
       <a href={GITHUB_URL} target="_blank" rel="noreferrer noopener" class={LINK}>GitHub</a>
+      <a href={DISCORD_URL} target="_blank" rel="noreferrer noopener" class={LINK}>Discord</a>
     </nav>
   </div>
   <div class="pb-safe">
